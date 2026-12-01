@@ -1798,3 +1798,31 @@ html.vt-liquid *::after { transition: none !important; }
     transition-duration: 0.01ms !important;
   }
 }
+
+.ai-briefing { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ai-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 0 0 32px;
+  padding: 16px 20px;
+  border-radius: var(--r-lg);
+  background: var(--grey-1);
+}
+.ai-card-text { flex: 1; min-width: 0; }
+.ai-card-label { margin: 0 0 6px; font-size: 13px; font-weight: 600; line-height: 1.4; }
+.ai-card-prompt { margin: 0; font-family: 'Geist Mono', monospace; font-size: 12.5px; line-height: 1.55; color: var(--ink-3); }
+.ai-card-copy {
+  flex: none;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--white);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ai-card-copy:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 640px) { .ai-card { flex-direction: column; align-items: stretch; } }
