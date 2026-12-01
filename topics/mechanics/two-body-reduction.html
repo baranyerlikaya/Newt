@@ -6,14 +6,15 @@
   <script>try{if(self===top&&localStorage.getItem('newt.mode')==='basic'){var d=document.documentElement;d.setAttribute('data-mode','basic');d.style.background='#0b0b0b';d.style.colorScheme='dark'}}catch(e){}</script>
   <title>Two-Body Problem and Reduced Mass · Newt</title>
   <link rel="stylesheet" href="../../lib/katex.min.css">
-  <link rel="stylesheet" href="../../style.css?v=36">
+  <link rel="stylesheet" href="../../style.css?v=38">
   <script defer src="../../lib/katex.min.js"></script>
   <script defer src="../../lib/auto-render.min.js"></script>
-  <script defer src="../../lib/render-math.js?v=36"></script>
-  <script defer src="../../nav.js?v=36"></script>
-  <script defer src="../../assets/glossary.js?v=36"></script>
-  <script defer src="../../app.js?v=36"></script>
-  <script defer src="../../assets/viz.js?v=36"></script>
+  <script defer src="../../lib/render-math.js?v=38"></script>
+  <script defer src="../../nav.js?v=38"></script>
+  <script defer src="../../assets/glossary.js?v=38"></script>
+  <script defer src="../../app.js?v=38"></script>
+  <script defer src="../../assets/viz.js?v=38"></script>
+  <script defer src="../../assets/viz-orbits.js?v=38"></script>
 </head>
 <body class="layout-doc" data-root="../../" data-topic="two-body-reduction">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,6 +68,11 @@ $$\mu = \frac{m_1 m_2}{m_1 + m_2}.$$
 $$m_1\ddot{\mathbf r}_1 = -\nabla_1 U, \qquad m_2\ddot{\mathbf r}_2 = -\nabla_2 U.$$
 <p>Six coordinates — a mess until you change variables.</p>
             </div>
+            <figure class="viz" data-viz="twobody" data-params="kind=0" data-hide="kind">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Two bodies attracting each other both circle their common centre of mass.</p>
           </section>
 
           <section class="subsection" id="theory-2">
@@ -76,6 +82,11 @@ $$m_1\ddot{\mathbf r}_1 = -\nabla_1 U, \qquad m_2\ddot{\mathbf r}_2 = -\nabla_2 
 $$\mathbf R = \frac{m_1\mathbf r_1 + m_2\mathbf r_2}{m_1+m_2}, \qquad \mathbf r = \mathbf r_2 - \mathbf r_1.$$
 <p>$\mathbf R$ is the centre of mass; $\mathbf r$ is the relative coordinate. Adding the two Newton equations: $M\ddot{\mathbf R} = 0$, where $M = m_1 + m_2$. So <strong>the centre of mass moves at constant velocity</strong> (no external force). You can go to the CM frame where $\mathbf R = \mathbf 0$ <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 2">2</a></span>.</p>
             </div>
+            <figure class="viz" data-viz="twobody" data-params="kind=1" data-hide="kind">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Only the relative vector $\mathbf r = \mathbf r_1 - \mathbf r_2$ matters: it moves like a single body around a fixed centre.</p>
           </section>
 
           <section class="subsection" id="theory-3">
@@ -85,6 +96,11 @@ $$\mathbf R = \frac{m_1\mathbf r_1 + m_2\mathbf r_2}{m_1+m_2}, \qquad \mathbf r 
 $$\mu\ddot{\mathbf r} = \mathbf F(\mathbf r), \qquad \mu = \frac{m_1 m_2}{m_1 + m_2}.$$
 <p>The <strong>reduced mass</strong> $\mu$ turns the two-body problem into a one-body problem: a fictitious particle of mass $\mu$ at position $\mathbf r$ in the force field $\mathbf F$. All the original dynamics are encoded in $\mathbf r(t)$ and the CM drift <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 2">2</a></span>.</p>
             </div>
+            <figure class="viz" data-viz="twobody" data-params="kind=2" data-hide="kind">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">The reduced mass $\mu = m_1 m_2/(m_1 + m_2)$ is smaller than either mass.</p>
           </section>
 
           <section class="subsection" id="theory-4">
@@ -95,6 +111,11 @@ $$K = \tfrac12 M\dot{\mathbf R}^2 + \tfrac12 \mu\dot{\mathbf r}^2.$$
 <p>The first term is the CM's bulk motion; the second is the "internal" motion of the reduced particle.</p>
 <p>The total angular momentum about the CM is $\mathbf L = \mu\,\mathbf r\times\dot{\mathbf r}$. For a central force (always along $\mathbf r$), no torque acts on the reduced particle: $\mathbf L$ is conserved. This makes the reduced motion planar (in the plane perpendicular to $\mathbf L$).</p>
             </div>
+            <figure class="viz" data-viz="twobody" data-params="kind=3" data-hide="kind">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">In the CM frame the kinetic energy of the pair equals $\tfrac12\mu v_\text{rel}^2$: the two bars agree.</p>
           </section>
 
           <section class="subsection" id="theory-5">
@@ -106,6 +127,11 @@ $$K = \tfrac12 M\dot{\mathbf R}^2 + \tfrac12 \mu\dot{\mathbf r}^2.$$
 <li>$m_2 \gg m_1$: $\mu \approx m_1$. The reduced motion is essentially that of the lighter body around the heavier one — this is the Sun-planet case.</li>
 </ul>
             </div>
+            <figure class="viz" data-viz="twobody" data-params="kind=4" data-hide="kind,m1">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">If $m_2 \gg m_1$ then $\mu \to m_1$; for equal masses $\mu = m/2$.</p>
           </section>
 
           <aside class="callout callout-note" role="note">

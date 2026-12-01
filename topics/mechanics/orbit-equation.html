@@ -6,14 +6,15 @@
   <script>try{if(self===top&&localStorage.getItem('newt.mode')==='basic'){var d=document.documentElement;d.setAttribute('data-mode','basic');d.style.background='#0b0b0b';d.style.colorScheme='dark'}}catch(e){}</script>
   <title>Orbit Equation and Kepler Orbits · Newt</title>
   <link rel="stylesheet" href="../../lib/katex.min.css">
-  <link rel="stylesheet" href="../../style.css?v=36">
+  <link rel="stylesheet" href="../../style.css?v=38">
   <script defer src="../../lib/katex.min.js"></script>
   <script defer src="../../lib/auto-render.min.js"></script>
-  <script defer src="../../lib/render-math.js?v=36"></script>
-  <script defer src="../../nav.js?v=36"></script>
-  <script defer src="../../assets/glossary.js?v=36"></script>
-  <script defer src="../../app.js?v=36"></script>
-  <script defer src="../../assets/viz.js?v=36"></script>
+  <script defer src="../../lib/render-math.js?v=38"></script>
+  <script defer src="../../nav.js?v=38"></script>
+  <script defer src="../../assets/glossary.js?v=38"></script>
+  <script defer src="../../app.js?v=38"></script>
+  <script defer src="../../assets/viz.js?v=38"></script>
+  <script defer src="../../assets/viz-orbits.js?v=38"></script>
 </head>
 <body class="layout-doc" data-root="../../" data-topic="orbit-equation">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -68,6 +69,11 @@ $$r(\theta) = \frac{p}{1 + e\cos\theta}.$$
 $$\frac{d\theta}{dr} = \frac{L/(\mu r^2)}{\pm\sqrt{(2/\mu)[E - U_{\text{eff}}(r)]}}.$$
 <p>Integrating gives the orbit $\theta(r)$ or, inverted, $r(\theta)$ — the shape of the path in space, with time removed.</p>
             </div>
+            <figure class="viz" data-viz="orbit" data-params="kind=3,e2=0.6" data-hide="kind,e,a">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Integrating the orbit equation gives $r(\theta)$: a conic section with the force centre at a focus.</p>
           </section>
 
           <section class="subsection" id="theory-2">
@@ -81,6 +87,11 @@ $$u(\theta) = \frac{\mu k}{L^2}\left <span class="srcrefs"><a href="#references"
 $$r(\theta) = \frac{p}{1 + e\cos(\theta - \theta_0)}, \qquad p = \frac{L^2}{\mu k}.$$
 <p>This is a <strong>conic section</strong> with the force centre at one focus.</p>
             </div>
+            <figure class="viz" data-viz="orbit" data-params="kind=4,e2=0.6" data-hide="kind,e,a">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">In terms of $u = 1/r$ the orbit equation is a shifted cosine: $u = (1 + e\cos\theta)/p$.</p>
           </section>
 
           <section class="subsection" id="theory-3">
@@ -96,6 +107,11 @@ $$r(\theta) = \frac{p}{1 + e\cos(\theta - \theta_0)}, \qquad p = \frac{L^2}{\mu 
 <p>In terms of energy and angular momentum <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a></span>:</p>
 $$e = \sqrt{1 + \frac{2EL^2}{\mu k^2}}.$$
             </div>
+            <figure class="viz" data-viz="orbit" data-params="kind=3,e2=1" data-hide="kind,e,a">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">The four conics: circle ($e = 0$), ellipse ($e < 1$), parabola ($e = 1$), hyperbola ($e > 1$). Slide $e$ through all of them.</p>
           </section>
 
           <section class="subsection" id="theory-4">
@@ -105,6 +121,11 @@ $$e = \sqrt{1 + \frac{2EL^2}{\mu k^2}}.$$
 $$a = -\frac{k}{2E}, \qquad E = -\frac{k}{2a}.$$
 <p>So the orbit's energy depends only on $a$, not $L$ or $e$. All orbits with the same semi-major axis have the same energy and the same period (Kepler's third law).</p>
             </div>
+            <figure class="viz" data-viz="orbit" data-params="kind=3,e2=0.3" data-hide="kind,e,a">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">The semi-major axis depends only on the energy, $a = -GMm/2E$; the eccentricity also depends on $L$.</p>
           </section>
 
           <aside class="callout callout-note" role="note">

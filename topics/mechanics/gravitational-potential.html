@@ -6,14 +6,15 @@
   <script>try{if(self===top&&localStorage.getItem('newt.mode')==='basic'){var d=document.documentElement;d.setAttribute('data-mode','basic');d.style.background='#0b0b0b';d.style.colorScheme='dark'}}catch(e){}</script>
   <title>Gravitational Potential Energy and Escape Velocity · Newt</title>
   <link rel="stylesheet" href="../../lib/katex.min.css">
-  <link rel="stylesheet" href="../../style.css?v=36">
+  <link rel="stylesheet" href="../../style.css?v=38">
   <script defer src="../../lib/katex.min.js"></script>
   <script defer src="../../lib/auto-render.min.js"></script>
-  <script defer src="../../lib/render-math.js?v=36"></script>
-  <script defer src="../../nav.js?v=36"></script>
-  <script defer src="../../assets/glossary.js?v=36"></script>
-  <script defer src="../../app.js?v=36"></script>
-  <script defer src="../../assets/viz.js?v=36"></script>
+  <script defer src="../../lib/render-math.js?v=38"></script>
+  <script defer src="../../nav.js?v=38"></script>
+  <script defer src="../../assets/glossary.js?v=38"></script>
+  <script defer src="../../app.js?v=38"></script>
+  <script defer src="../../assets/viz.js?v=38"></script>
+  <script defer src="../../assets/viz-orbits.js?v=38"></script>
 </head>
 <body class="layout-doc" data-root="../../" data-topic="gravitational-potential">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -65,6 +66,11 @@ $$v_e = \sqrt{\frac{2GM}{R}}.$$
 $$U(r) = -\frac{GMm}{r}.$$
 <p>$U &lt; 0$ everywhere, going to $0$ at infinity and $-\infty$ at $r = 0$. The <em>bigger</em> the separation, the <em>less negative</em> (so higher) the energy.</p>
             </div>
+            <figure class="viz" data-viz="gpot" data-params="kind=0" data-hide="kind,h,E,v">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">The potential energy $U = -GMm/r$ is negative and rises toward 0 at infinity. The slope at each point is the gravitational force.</p>
           </section>
 
           <section class="subsection" id="theory-2">
@@ -74,6 +80,11 @@ $$U(r) = -\frac{GMm}{r}.$$
 $$\begin{aligned}U(R_E + h) &= -\frac{GMm}{R_E}\left(1 - \frac{h}{R_E} + \cdots\right) \\ &\approx \text{const} + mgh,\end{aligned}$$
 <p>with $g = GM/R_E^2$ as before. So "$U = mgh$" is the first-order expansion of the inverse-square potential.</p>
             </div>
+            <figure class="viz" data-viz="gpot" data-params="kind=1" data-hide="kind,r,E,v">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Near the surface the exact $\Delta U$ (solid) and $mgh$ (grey) agree for small $h$ and drift apart for large $h$.</p>
           </section>
 
           <section class="subsection" id="theory-3">
@@ -84,6 +95,11 @@ $$E = \tfrac12 mv^2 - \frac{GMm}{r}.$$
 <p>Energy conservation along the orbit links speed to distance:</p>
 $$\tfrac12 v_1^2 - \frac{GM}{r_1} = \tfrac12 v_2^2 - \frac{GM}{r_2}.$$
             </div>
+            <figure class="viz" data-viz="gpot" data-params="kind=2,E=-0.4" data-hide="kind,r,h,v">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">A bound orbit has $E < 0$ and $E = -GMm/2a$: a more negative $E$ means a smaller orbit.</p>
           </section>
 
           <section class="subsection" id="theory-4">
@@ -93,6 +109,11 @@ $$\tfrac12 v_1^2 - \frac{GM}{r_1} = \tfrac12 v_2^2 - \frac{GM}{r_2}.$$
 $$\tfrac12 v_e^2 - \frac{GM}{R} = 0 \;\Longrightarrow\; v_e = \sqrt{\frac{2GM}{R}}.$$
 <p>From Earth's surface, $v_e \approx 11.2\ \text{km/s}$. From the Moon's surface, $\approx 2.4\ \text{km/s}$. Independent of the launch direction (since only speed matters in the energy budget) <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a></span>.</p>
             </div>
+            <figure class="viz" data-viz="gpot" data-params="kind=3,v=0.8" data-hide="kind,r,h,E">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">The launch speed sets $E$. At $v = v_\text{esc}$ the energy is exactly 0 and the body just reaches infinity.</p>
           </section>
 
           <section class="subsection" id="theory-5">
@@ -102,6 +123,11 @@ $$\tfrac12 v_e^2 - \frac{GM}{R} = 0 \;\Longrightarrow\; v_e = \sqrt{\frac{2GM}{R
 $$E = K + U = \frac{GMm}{2r} - \frac{GMm}{r} = -\frac{GMm}{2r}.$$
 <p>Negative — bound. Note that $|U| = 2K$ for a circular orbit (a special case of the virial theorem).</p>
             </div>
+            <figure class="viz" data-viz="gpot" data-params="kind=4,r=1.6" data-hide="kind,h,E,v">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">In a circular orbit $K = -E = -U/2$: the kinetic energy is half the size of the potential energy.</p>
           </section>
 
           <aside class="callout callout-note" role="note">

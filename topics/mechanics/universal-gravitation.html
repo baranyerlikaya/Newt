@@ -6,14 +6,15 @@
   <script>try{if(self===top&&localStorage.getItem('newt.mode')==='basic'){var d=document.documentElement;d.setAttribute('data-mode','basic');d.style.background='#0b0b0b';d.style.colorScheme='dark'}}catch(e){}</script>
   <title>Universal Law of Gravitation · Newt</title>
   <link rel="stylesheet" href="../../lib/katex.min.css">
-  <link rel="stylesheet" href="../../style.css?v=36">
+  <link rel="stylesheet" href="../../style.css?v=38">
   <script defer src="../../lib/katex.min.js"></script>
   <script defer src="../../lib/auto-render.min.js"></script>
-  <script defer src="../../lib/render-math.js?v=36"></script>
-  <script defer src="../../nav.js?v=36"></script>
-  <script defer src="../../assets/glossary.js?v=36"></script>
-  <script defer src="../../app.js?v=36"></script>
-  <script defer src="../../assets/viz.js?v=36"></script>
+  <script defer src="../../lib/render-math.js?v=38"></script>
+  <script defer src="../../nav.js?v=38"></script>
+  <script defer src="../../assets/glossary.js?v=38"></script>
+  <script defer src="../../app.js?v=38"></script>
+  <script defer src="../../assets/viz.js?v=38"></script>
+  <script defer src="../../assets/viz-orbits.js?v=38"></script>
 </head>
 <body class="layout-doc" data-root="../../" data-topic="universal-gravitation">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,6 +68,11 @@ $$\mathbf F = -\frac{GMm}{r^2}\hat r,$$
 $$G = 6.674\times 10^{-11}\ \text{N·m}^2/\text{kg}^2.$$
 <p>The law is <strong>universal</strong>: the same $G$ applies to every pair of masses — planets, apples and galaxies alike <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a> <span class="srcref-detail">§9.2</span></span>.</p>
             </div>
+            <figure class="viz" data-viz="gforce" data-params="kind=0" data-hide="kind,h">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Gravity between two masses falls as $1/r^2$: move $r$ out and the force drops fast.</p>
           </section>
 
           <section class="subsection" id="theory-2">
@@ -75,6 +81,11 @@ $$G = 6.674\times 10^{-11}\ \text{N·m}^2/\text{kg}^2.$$
 <p>A beautiful consequence (which Newton proved using calculus): a spherically symmetric body attracts an external particle as if all its mass were concentrated at its centre <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 2">2</a> <span class="srcref-detail">§8.2.3</span></span>. So for an object of mass $m$ at distance $r$ from the centre of a planet of mass $M$ and radius $R_p$ ($r \ge R_p$):</p>
 $$F = \frac{GMm}{r^2}.$$
             </div>
+            <figure class="viz" data-viz="gforce" data-params="kind=1,r=0.6" data-hide="kind,m,h">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Inside a uniform sphere the pull grows with $r$; outside it falls as $1/r^2$, as if all the mass were at the centre.</p>
           </section>
 
           <section class="subsection" id="theory-3">
@@ -84,6 +95,11 @@ $$F = \frac{GMm}{r^2}.$$
 $$g = \frac{GM_E}{R_E^2} \approx 9.81\ \text{m/s}^2.$$
 <p>With $M_E = 5.97\times 10^{24}\ \text{kg}$ and $R_E = 6.37\times 10^6\ \text{m}$, this works out exactly. The familiar $F = mg$ is just the inverse-square law evaluated at $r = R_E$ for everyday heights where $r \approx R_E$ stays constant to high accuracy <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 2">2</a></span>.</p>
             </div>
+            <figure class="viz" data-viz="gforce" data-params="kind=2" data-hide="kind,m,r">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Near Earth's surface $g$ is almost constant: even at a few hundred km up it has barely changed.</p>
           </section>
 
           <section class="subsection" id="theory-4">

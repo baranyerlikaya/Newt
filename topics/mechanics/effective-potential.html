@@ -6,14 +6,15 @@
   <script>try{if(self===top&&localStorage.getItem('newt.mode')==='basic'){var d=document.documentElement;d.setAttribute('data-mode','basic');d.style.background='#0b0b0b';d.style.colorScheme='dark'}}catch(e){}</script>
   <title>Effective Potential and Turning Points · Newt</title>
   <link rel="stylesheet" href="../../lib/katex.min.css">
-  <link rel="stylesheet" href="../../style.css?v=36">
+  <link rel="stylesheet" href="../../style.css?v=38">
   <script defer src="../../lib/katex.min.js"></script>
   <script defer src="../../lib/auto-render.min.js"></script>
-  <script defer src="../../lib/render-math.js?v=36"></script>
-  <script defer src="../../nav.js?v=36"></script>
-  <script defer src="../../assets/glossary.js?v=36"></script>
-  <script defer src="../../app.js?v=36"></script>
-  <script defer src="../../assets/viz.js?v=36"></script>
+  <script defer src="../../lib/render-math.js?v=38"></script>
+  <script defer src="../../nav.js?v=38"></script>
+  <script defer src="../../assets/glossary.js?v=38"></script>
+  <script defer src="../../app.js?v=38"></script>
+  <script defer src="../../assets/viz.js?v=38"></script>
+  <script defer src="../../assets/viz-orbits.js?v=38"></script>
 </head>
 <body class="layout-doc" data-root="../../" data-topic="effective-potential">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,6 +67,11 @@ $$U_{\text{eff}}(r) = U(r) + \underbrace{\frac{L^2}{2\mu r^2}}_{\text{centrifuga
 <p>A particle of (reduced) mass $\mu$ in a central potential $U(r)$ has angular momentum $\mathbf L = \mu\,\mathbf r\times\dot{\mathbf r}$ conserved (central force → no torque) <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a></span>. Motion stays in the plane perpendicular to $\mathbf L$. Use polar coordinates $(r,\theta)$ in that plane. Then <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 2">2</a> <span class="srcref-detail">§20.2</span></span>:</p>
 $$L = \mu r^2\dot\theta = \text{const}.$$
             </div>
+            <figure class="viz" data-viz="ueff" data-params="kind=0" data-hide="kind,r">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Angular momentum is constant, so the orbit stays in a plane and sweeps equal areas in equal times.</p>
           </section>
 
           <section class="subsection" id="theory-2">
@@ -76,6 +82,11 @@ $$E = \tfrac12\mu(\dot r^2 + r^2\dot\theta^2) + U(r).$$
 <p>Replace $\dot\theta = L/(\mu r^2)$ <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 2">2</a> <span class="srcref-detail">§20.2</span></span>:</p>
 $$E = \tfrac12\mu\dot r^2 + \underbrace{\frac{L^2}{2\mu r^2} + U(r)}_{U_{\text{eff}}(r)}.$$
             </div>
+            <figure class="viz" data-viz="ueff" data-params="kind=2,E=-0.2,r=1.4" data-hide="kind">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">The energy splits into radial kinetic energy, the centrifugal term $L^2/2r^2$ and $-1/r$. Move $r$ to see how the bars trade.</p>
           </section>
 
           <section class="subsection" id="theory-3">
@@ -86,6 +97,11 @@ $$\boxed{U_{\text{eff}}(r) = U(r) + \frac{L^2}{2\mu r^2}.}$$
 <p>The extra $L^2/(2\mu r^2)$ is the <strong>centrifugal barrier</strong>: a repulsive term that grows as $r \to 0$. It doesn't come from a real force — it comes from angular momentum conservation, which forces faster rotation at smaller $r$.</p>
 <p>The radial motion now looks like 1D motion of a particle in $U_{\text{eff}}(r)$: $\tfrac12\mu\dot r^2 = E - U_{\text{eff}}(r)$ <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 3">3</a> <span class="srcref-detail">§3.2</span></span>.</p>
             </div>
+            <figure class="viz" data-viz="ueff" data-params="kind=3" data-hide="kind,E,r">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">The effective potential adds the centrifugal barrier $L^2/2r^2$ (repulsive) to $-1/r$ (attractive).</p>
           </section>
 
           <section class="subsection" id="theory-4">
@@ -94,6 +110,11 @@ $$\boxed{U_{\text{eff}}(r) = U(r) + \frac{L^2}{2\mu r^2}.}$$
 <p>Since $\tfrac12\mu\dot r^2 \ge 0$, the motion is restricted to $r$ with $E \ge U_{\text{eff}}(r)$. The boundaries where $E = U_{\text{eff}}$ are <strong>turning points</strong>: there $\dot r = 0$ instantaneously but $\dot\theta = L/(\mu r^2) \ne 0$, so the particle doesn't stop — it just reverses its radial motion <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 3">3</a> <span class="srcref-detail">§3.2</span></span>.</p>
 <p>If there are two turning points $r_{\min}, r_{\max}$, the orbit is <strong>bound</strong> (oscillates between them). If there is only one ($r_{\min}$) and $U_{\text{eff}} \to 0$ at infinity, the orbit is <strong>unbound</strong> — the particle comes in from $\infty$, reaches the closest approach, and flies back out <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 2">2</a> <span class="srcref-detail">§20.2</span></span>; <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 3">3</a></span>.</p>
             </div>
+            <figure class="viz" data-viz="ueff" data-params="kind=4,E=-0.25" data-hide="kind,r">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Turning points are where the energy line meets $U_\text{eff}$; the dot moves back and forth between them.</p>
           </section>
 
           <section class="subsection" id="theory-5">
@@ -113,6 +134,11 @@ $$\boxed{U_{\text{eff}}(r) = U(r) + \frac{L^2}{2\mu r^2}.}$$
 <li>$E &gt; 0$: hyperbola.</li>
 </ul>
             </div>
+            <figure class="viz" data-viz="ueff" data-params="kind=5,E=-0.25" data-hide="kind,r">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">$U_\text{eff}$ has one minimum at $r = L^2$; the energy at the bottom is the circular orbit.</p>
           </section>
 
           <aside class="callout callout-note" role="note">

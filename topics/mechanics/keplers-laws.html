@@ -6,14 +6,15 @@
   <script>try{if(self===top&&localStorage.getItem('newt.mode')==='basic'){var d=document.documentElement;d.setAttribute('data-mode','basic');d.style.background='#0b0b0b';d.style.colorScheme='dark'}}catch(e){}</script>
   <title>Kepler's Laws · Newt</title>
   <link rel="stylesheet" href="../../lib/katex.min.css">
-  <link rel="stylesheet" href="../../style.css?v=36">
+  <link rel="stylesheet" href="../../style.css?v=38">
   <script defer src="../../lib/katex.min.js"></script>
   <script defer src="../../lib/auto-render.min.js"></script>
-  <script defer src="../../lib/render-math.js?v=36"></script>
-  <script defer src="../../nav.js?v=36"></script>
-  <script defer src="../../assets/glossary.js?v=36"></script>
-  <script defer src="../../app.js?v=36"></script>
-  <script defer src="../../assets/viz.js?v=36"></script>
+  <script defer src="../../lib/render-math.js?v=38"></script>
+  <script defer src="../../nav.js?v=38"></script>
+  <script defer src="../../assets/glossary.js?v=38"></script>
+  <script defer src="../../app.js?v=38"></script>
+  <script defer src="../../assets/viz.js?v=38"></script>
+  <script defer src="../../assets/viz-orbits.js?v=38"></script>
 </head>
 <body class="layout-doc" data-root="../../" data-topic="keplers-laws">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,6 +68,11 @@
 $$r(\theta) = \frac{a(1-e^2)}{1 + e\cos\theta},$$
 <p>where $a$ is the <strong>semi-major axis</strong> (average of perihelion $r_{\min} = a(1-e)$ and aphelion $r_{\max} = a(1+e)$), and $e$ is the <strong>eccentricity</strong>: $0 \le e &lt; 1$ for an ellipse (circle at $e = 0$), $e = 1$ for a parabola, $e &gt; 1$ for a hyperbola <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a> <span class="srcref-detail">§9.2.2</span></span>.</p>
             </div>
+            <figure class="viz" data-viz="orbit" data-params="kind=0" data-hide="kind,e2,a">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Law 1: an orbit is an ellipse with the Sun at one focus. Change $e$ to see it flatten.</p>
           </section>
 
           <section class="subsection" id="theory-2">
@@ -78,6 +84,11 @@ $$\frac{dA}{dt} = \tfrac12 r^2\dot\theta = \frac{L}{2m} = \text{const}.$$
 <p>This is simply <strong>conservation of angular momentum</strong> ($L = mr^2\dot\theta$) — exactly what you'd expect for any central force. Kepler's second law is <em>not</em> special to inverse-square, it holds for any central force <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a> <span class="srcref-detail">§9.1</span></span>.</p>
 <p>Consequence: planets move fast near perihelion (close to the Sun) and slow near aphelion.</p>
             </div>
+            <figure class="viz" data-viz="orbit" data-params="kind=1,e=0.6" data-hide="kind,e2,a">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Law 2: the radius vector sweeps equal areas in equal times, so the planet is fastest at perihelion.</p>
           </section>
 
           <section class="subsection" id="theory-3">
@@ -89,6 +100,11 @@ $$T^2 = \frac{4\pi^2}{GM}r^3.$$
 <p>For ellipses the same result holds with $r$ replaced by the semi-major axis $a$. The proportionality constant $4\pi^2/(GM)$ is the same for all bodies orbiting the same $M$: Mercury and Neptune share this law <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a></span>.</p>
 <p>In practical astronomical units (AU, years, solar mass), $T^2 = a^3$ exactly.</p>
             </div>
+            <figure class="viz" data-viz="orbit" data-params="kind=2" data-hide="kind,e,e2">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Law 3: $T^2 \propto a^3$. Every planet lies on the same line when $T^2$ (years²) is plotted against $a^3$ (AU³).</p>
           </section>
 
           <section class="subsection" id="theory-4">
@@ -98,6 +114,11 @@ $$T^2 = \frac{4\pi^2}{GM}r^3.$$
 $$E = -\frac{GMm}{2a}.$$
 <p>Negative for bound orbits ($a &gt; 0$, ellipse). The eccentricity is related to the angular momentum by $e = \sqrt{1 + 2EL^2/(m(GMm)^2)}$. Circular orbit ($e = 0$) corresponds to the minimum-energy orbit for a given $L$.</p>
             </div>
+            <figure class="viz" data-viz="orbit" data-params="kind=3,e2=0.5" data-hide="kind,e,a">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">The eccentricity follows from the energy: $E < 0$ gives an ellipse, $E = 0$ a parabola, $E > 0$ a hyperbola.</p>
           </section>
 
           <aside class="callout callout-note" role="note">

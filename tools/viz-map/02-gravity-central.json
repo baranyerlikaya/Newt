@@ -1,0 +1,203 @@
+{
+ "_script": "viz-orbits",
+ "universal-gravitation": {
+  "theory-1": [
+   "gforce",
+   "kind=0",
+   "kind,h",
+   "Gravity between two masses falls as $1/r^2$: move $r$ out and the force drops fast."
+  ],
+  "theory-2": [
+   "gforce",
+   "kind=1,r=0.6",
+   "kind,m,h",
+   "Inside a uniform sphere the pull grows with $r$; outside it falls as $1/r^2$, as if all the mass were at the centre."
+  ],
+  "theory-3": [
+   "gforce",
+   "kind=2",
+   "kind,m,r",
+   "Near Earth's surface $g$ is almost constant: even at a few hundred km up it has barely changed."
+  ]
+ },
+ "gravitational-potential": {
+  "theory-1": [
+   "gpot",
+   "kind=0",
+   "kind,h,E,v",
+   "The potential energy $U = -GMm/r$ is negative and rises toward 0 at infinity. The slope at each point is the gravitational force."
+  ],
+  "theory-2": [
+   "gpot",
+   "kind=1",
+   "kind,r,E,v",
+   "Near the surface the exact $\\Delta U$ (solid) and $mgh$ (grey) agree for small $h$ and drift apart for large $h$."
+  ],
+  "theory-3": [
+   "gpot",
+   "kind=2,E=-0.4",
+   "kind,r,h,v",
+   "A bound orbit has $E < 0$ and $E = -GMm/2a$: a more negative $E$ means a smaller orbit."
+  ],
+  "theory-4": [
+   "gpot",
+   "kind=3,v=0.8",
+   "kind,r,h,E",
+   "The launch speed sets $E$. At $v = v_\\text{esc}$ the energy is exactly 0 and the body just reaches infinity."
+  ],
+  "theory-5": [
+   "gpot",
+   "kind=4,r=1.6",
+   "kind,h,E,v",
+   "In a circular orbit $K = -E = -U/2$: the kinetic energy is half the size of the potential energy."
+  ]
+ },
+ "keplers-laws": {
+  "theory-1": [
+   "orbit",
+   "kind=0",
+   "kind,e2,a",
+   "Law 1: an orbit is an ellipse with the Sun at one focus. Change $e$ to see it flatten."
+  ],
+  "theory-2": [
+   "orbit",
+   "kind=1,e=0.6",
+   "kind,e2,a",
+   "Law 2: the radius vector sweeps equal areas in equal times, so the planet is fastest at perihelion."
+  ],
+  "theory-3": [
+   "orbit",
+   "kind=2",
+   "kind,e,e2",
+   "Law 3: $T^2 \\propto a^3$. Every planet lies on the same line when $T^2$ (years²) is plotted against $a^3$ (AU³)."
+  ],
+  "theory-4": [
+   "orbit",
+   "kind=3,e2=0.5",
+   "kind,e,a",
+   "The eccentricity follows from the energy: $E < 0$ gives an ellipse, $E = 0$ a parabola, $E > 0$ a hyperbola."
+  ]
+ },
+ "two-body-reduction": {
+  "theory-1": [
+   "twobody",
+   "kind=0",
+   "kind",
+   "Two bodies attracting each other both circle their common centre of mass."
+  ],
+  "theory-2": [
+   "twobody",
+   "kind=1",
+   "kind",
+   "Only the relative vector $\\mathbf r = \\mathbf r_1 - \\mathbf r_2$ matters: it moves like a single body around a fixed centre."
+  ],
+  "theory-3": [
+   "twobody",
+   "kind=2",
+   "kind",
+   "The reduced mass $\\mu = m_1 m_2/(m_1 + m_2)$ is smaller than either mass."
+  ],
+  "theory-4": [
+   "twobody",
+   "kind=3",
+   "kind",
+   "In the CM frame the kinetic energy of the pair equals $\\tfrac12\\mu v_\\text{rel}^2$: the two bars agree."
+  ],
+  "theory-5": [
+   "twobody",
+   "kind=4",
+   "kind,m1",
+   "If $m_2 \\gg m_1$ then $\\mu \\to m_1$; for equal masses $\\mu = m/2$."
+  ]
+ },
+ "effective-potential": {
+  "theory-1": [
+   "ueff",
+   "kind=0",
+   "kind,r",
+   "Angular momentum is constant, so the orbit stays in a plane and sweeps equal areas in equal times."
+  ],
+  "theory-2": [
+   "ueff",
+   "kind=2,E=-0.2,r=1.4",
+   "kind",
+   "The energy splits into radial kinetic energy, the centrifugal term $L^2/2r^2$ and $-1/r$. Move $r$ to see how the bars trade."
+  ],
+  "theory-3": [
+   "ueff",
+   "kind=3",
+   "kind,E,r",
+   "The effective potential adds the centrifugal barrier $L^2/2r^2$ (repulsive) to $-1/r$ (attractive)."
+  ],
+  "theory-4": [
+   "ueff",
+   "kind=4,E=-0.25",
+   "kind,r",
+   "Turning points are where the energy line meets $U_\\text{eff}$; the dot moves back and forth between them."
+  ],
+  "theory-5": [
+   "ueff",
+   "kind=5,E=-0.25",
+   "kind,r",
+   "$U_\\text{eff}$ has one minimum at $r = L^2$; the energy at the bottom is the circular orbit."
+  ]
+ },
+ "orbit-equation": {
+  "theory-1": [
+   "orbit",
+   "kind=3,e2=0.6",
+   "kind,e,a",
+   "Integrating the orbit equation gives $r(\\theta)$: a conic section with the force centre at a focus."
+  ],
+  "theory-2": [
+   "orbit",
+   "kind=4,e2=0.6",
+   "kind,e,a",
+   "In terms of $u = 1/r$ the orbit equation is a shifted cosine: $u = (1 + e\\cos\\theta)/p$."
+  ],
+  "theory-3": [
+   "orbit",
+   "kind=3,e2=1",
+   "kind,e,a",
+   "The four conics: circle ($e = 0$), ellipse ($e < 1$), parabola ($e = 1$), hyperbola ($e > 1$). Slide $e$ through all of them."
+  ],
+  "theory-4": [
+   "orbit",
+   "kind=3,e2=0.3",
+   "kind,e,a",
+   "The semi-major axis depends only on the energy, $a = -GMm/2E$; the eccentricity also depends on $L$."
+  ]
+ },
+ "scattering": {
+  "theory-1": [
+   "scatter",
+   "kind=0",
+   "kind",
+   "A repelled particle follows a hyperbola. The dotted line marks the impact parameter $b$."
+  ],
+  "theory-2": [
+   "scatter",
+   "kind=1",
+   "kind",
+   "The closest approach $r_\\text{min}$ shrinks as $b$ decreases; the dashed circle marks it."
+  ],
+  "theory-3": [
+   "scatter",
+   "kind=2",
+   "kind",
+   "The deflection angle follows $\\tan(\\theta/2) = k/(2Eb)$: smaller $b$ means a bigger deflection."
+  ],
+  "theory-4": [
+   "scatter",
+   "kind=3",
+   "kind,b",
+   "Rutherford scattering: a beam with many impact parameters fans out; most particles are barely deflected."
+  ],
+  "theory-5": [
+   "scatter",
+   "kind=4",
+   "kind,b",
+   "The differential cross section $d\\sigma/d\\Omega \\propto 1/\\sin^4(\\theta/2)$ is strongly peaked at small angles."
+  ]
+ }
+}

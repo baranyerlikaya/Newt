@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const map = JSON.parse(readFileSync(process.argv[2], 'utf8'));
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 let n = 0;
+const script = map._script; delete map._script;
 for (const [page, subs] of Object.entries(map)) {
   const file = `topics/mechanics/${page}.html`;
   let s = readFileSync(file, 'utf8');
@@ -22,7 +23,7 @@ for (const [page, subs] of Object.entries(map)) {
     s = s.slice(0, end).replace(/\s*$/, '') + block + s.slice(end);
     n++;
   }
-  if (!s.includes('assets/viz-math.js')) s = s.replace(/(\s*<script defer src="..\/..\/assets\/viz\.js\?v=\d+"><\/script>)/, '$1\n  <script defer src="../../assets/viz-math.js?v=34"></script>');
+  if (script && !s.includes(`assets/${script}.js`)) s = s.replace(/(\s*<script defer src="..\/..\/assets\/viz\.js\?v=\d+"><\/script>(\s*<script defer src="..\/..\/assets\/viz-[a-z]+\.js\?v=\d+"><\/script>)*)/, `$1\n  <script defer src="../../assets/${script}.js?v=36"></script>`);
   writeFileSync(file, s);
 }
 console.log('added', n);

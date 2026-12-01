@@ -6,14 +6,15 @@
   <script>try{if(self===top&&localStorage.getItem('newt.mode')==='basic'){var d=document.documentElement;d.setAttribute('data-mode','basic');d.style.background='#0b0b0b';d.style.colorScheme='dark'}}catch(e){}</script>
   <title>Hyperbolic Orbits and Rutherford Scattering · Newt</title>
   <link rel="stylesheet" href="../../lib/katex.min.css">
-  <link rel="stylesheet" href="../../style.css?v=36">
+  <link rel="stylesheet" href="../../style.css?v=38">
   <script defer src="../../lib/katex.min.js"></script>
   <script defer src="../../lib/auto-render.min.js"></script>
-  <script defer src="../../lib/render-math.js?v=36"></script>
-  <script defer src="../../nav.js?v=36"></script>
-  <script defer src="../../assets/glossary.js?v=36"></script>
-  <script defer src="../../app.js?v=36"></script>
-  <script defer src="../../assets/viz.js?v=36"></script>
+  <script defer src="../../lib/render-math.js?v=38"></script>
+  <script defer src="../../nav.js?v=38"></script>
+  <script defer src="../../assets/glossary.js?v=38"></script>
+  <script defer src="../../app.js?v=38"></script>
+  <script defer src="../../assets/viz.js?v=38"></script>
+  <script defer src="../../assets/viz-orbits.js?v=38"></script>
 </head>
 <body class="layout-doc" data-root="../../" data-topic="scattering">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,6 +68,11 @@ $$\tan\frac{\chi}{2} = \frac{k}{\mu v_0^2 b}.$$
 $$E = \tfrac12\mu v_0^2 &gt; 0, \qquad L = \mu v_0 b.$$
 <p>$E &gt; 0$ means the orbit is unbound; $e &gt; 1$: it's a hyperbola.</p>
             </div>
+            <figure class="viz" data-viz="scatter" data-params="kind=0" data-hide="kind">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">A repelled particle follows a hyperbola. The dotted line marks the impact parameter $b$.</p>
           </section>
 
           <section class="subsection" id="theory-2">
@@ -78,6 +84,11 @@ $$E = \frac{L^2}{2\mu r_{\min}^2} + U(r_{\min}).$$
 $$r_{\min} = \frac{k}{\mu v_0^2}\left[\pm 1 + \sqrt{1 + \left(\frac{\mu v_0^2\,b}{k}\right)^2}\right].$$
 <p>Upper sign for repulsive, lower for attractive.</p>
             </div>
+            <figure class="viz" data-viz="scatter" data-params="kind=1" data-hide="kind">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">The closest approach $r_\text{min}$ shrinks as $b$ decreases; the dashed circle marks it.</p>
           </section>
 
           <section class="subsection" id="theory-3">
@@ -87,6 +98,11 @@ $$r_{\min} = \frac{k}{\mu v_0^2}\left[\pm 1 + \sqrt{1 + \left(\frac{\mu v_0^2\,b
 $$\tan\frac{\chi}{2} = \frac{k}{\mu v_0^2 b}.$$
 <p>Small $b$ (close hit) → large $\chi$ (strong deflection, even backscatter). Large $b$ (far miss) → small $\chi$ (gentle bend). Removing the force entirely ($k \to 0$): $\chi \to 0$.</p>
             </div>
+            <figure class="viz" data-viz="scatter" data-params="kind=2" data-hide="kind">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">The deflection angle follows $\tan(\theta/2) = k/(2Eb)$: smaller $b$ means a bigger deflection.</p>
           </section>
 
           <section class="subsection" id="theory-4">
@@ -96,6 +112,11 @@ $$\tan\frac{\chi}{2} = \frac{k}{\mu v_0^2 b}.$$
 $$\tan\frac{\chi}{2} = \frac{Qq}{4\pi\varepsilon_0\,\mu v_0^2 b}.$$
 <p>Historically (Rutherford, 1911), this was derived classically for alpha particles scattering off a gold nucleus. It is still correct (up to quantum corrections) and it is how we learned that atoms have tiny, dense nuclei: the occasional large-angle scatter required the mass to be concentrated in a region much smaller than the atom itself <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a> <span class="srcref-detail">§20.4</span></span>.</p>
             </div>
+            <figure class="viz" data-viz="scatter" data-params="kind=3" data-hide="kind,b">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Rutherford scattering: a beam with many impact parameters fans out; most particles are barely deflected.</p>
           </section>
 
           <section class="subsection" id="theory-5">
@@ -105,6 +126,11 @@ $$\tan\frac{\chi}{2} = \frac{Qq}{4\pi\varepsilon_0\,\mu v_0^2 b}.$$
 $$\frac{d\sigma}{d\Omega} = \left(\frac{k}{4E}\right)^2\frac{1}{\sin^4(\chi/2)}.$$
 <p>Diverges at small angles (tiny deflections are very common) and drops fast at large angles (big deflections rare) — exactly what Rutherford's Geiger-Marsden experiment measured.</p>
             </div>
+            <figure class="viz" data-viz="scatter" data-params="kind=4" data-hide="kind,b">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">The differential cross section $d\sigma/d\Omega \propto 1/\sin^4(\theta/2)$ is strongly peaked at small angles.</p>
           </section>
 
           <aside class="callout callout-note" role="note">
