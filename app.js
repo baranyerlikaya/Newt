@@ -422,10 +422,10 @@
   }
 
   var AI_MARKS = [
-    ['Claude', '<svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></g></svg>'],
-    ['ChatGPT', '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3.2l7.6 4.4v8.8L12 20.8l-7.6-4.4V7.6z"/><path d="M12 3.2v8.8l7.6 4.4M12 12L4.4 16.4M4.4 7.6L12 12l7.6-4.4"/></g></svg>'],
-    ['Gemini', '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c.7 5.6 4.4 9.3 10 10-5.6.7-9.3 4.4-10 10-.7-5.6-4.4-9.3-10-10 5.6-.7 9.3-4.4 10-10z"/></svg>'],
-    ['Grok', '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></g></svg>']
+    ['Claude', '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4.5 V9" transform="rotate(0 12 12)"/><path d="M12 6 V9" transform="rotate(30 12 12)"/><path d="M12 3.5 V9" transform="rotate(60 12 12)"/><path d="M12 5.5 V9" transform="rotate(90 12 12)"/><path d="M12 4.5 V9" transform="rotate(120 12 12)"/><path d="M12 6 V9" transform="rotate(150 12 12)"/><path d="M12 3.5 V9" transform="rotate(180 12 12)"/><path d="M12 5.5 V9" transform="rotate(210 12 12)"/><path d="M12 4.5 V9" transform="rotate(240 12 12)"/><path d="M12 6 V9" transform="rotate(270 12 12)"/><path d="M12 3.5 V9" transform="rotate(300 12 12)"/><path d="M12 5.5 V9" transform="rotate(330 12 12)"/></g></svg>'],
+    ['ChatGPT', '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="10.2" y="2.4" width="3.6" height="9.4" rx="1.8" transform="rotate(0 12 12)"/><rect x="10.2" y="2.4" width="3.6" height="9.4" rx="1.8" transform="rotate(60 12 12)"/><rect x="10.2" y="2.4" width="3.6" height="9.4" rx="1.8" transform="rotate(120 12 12)"/><rect x="10.2" y="2.4" width="3.6" height="9.4" rx="1.8" transform="rotate(180 12 12)"/><rect x="10.2" y="2.4" width="3.6" height="9.4" rx="1.8" transform="rotate(240 12 12)"/><rect x="10.2" y="2.4" width="3.6" height="9.4" rx="1.8" transform="rotate(300 12 12)"/></g></svg>'],
+    ['Gemini', '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5C12.6 7.6 16.4 11.4 22.5 12 16.4 12.6 12.6 16.4 12 22.5 11.4 16.4 7.6 12.6 1.5 12 7.6 11.4 11.4 7.6 12 1.5z"/></svg>'],
+    ['Grok', '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18.5 5.5A8 8 0 1 0 19.4 15"/><path d="M8 16.5l10.5-11"/></g></svg>']
   ];
 
   function buildAiCard() {
@@ -439,28 +439,20 @@
       if (navigator.clipboard) navigator.clipboard.writeText(prompt).then(done, function () {});
       else { var ta = el('textarea', { style: 'position:fixed;opacity:0' }); ta.value = prompt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} ta.remove(); }
     });
-    var marks = el('span', { class: 'ai-rotor-marks', 'aria-hidden': 'true' });
-    var names = el('span', { class: 'ai-rotor-names', 'aria-hidden': 'true' });
-    AI_MARKS.forEach(function (m) {
-      marks.appendChild(el('span', { class: 'ai-rotor-item', html: m[1] }));
-      names.appendChild(el('span', { class: 'ai-rotor-item', text: m[0] }));
-    });
+    var chips = el('span', { class: 'ai-chips', 'aria-hidden': 'true' });
+    AI_MARKS.forEach(function (m) { chips.appendChild(el('span', { class: 'ai-chip', title: m[0], html: m[1] })); });
     var idx = 0;
-    function show() {
-      [marks, names].forEach(function (g) {
-        Array.prototype.forEach.call(g.children, function (c, i) { c.classList.toggle('is-on', i === idx); });
-      });
-    }
+    function show() { Array.prototype.forEach.call(chips.children, function (c, i) { c.classList.toggle('is-on', i === idx); }); }
     show();
     if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setInterval(function () { idx = (idx + 1) % AI_MARKS.length; show(); }, 2400);
+      setInterval(function () { idx = (idx + 1) % AI_MARKS.length; show(); }, 2000);
     }
     var card = el('aside', { class: 'ai-card', 'aria-label': 'Learn this page with AI' }, [
-      el('span', { class: 'ai-rotor-badge' }, [marks]),
       el('div', { class: 'ai-card-text' }, [
-        el('p', { class: 'ai-card-label' }, [document.createTextNode('Learn this page with '), names]),
-        el('p', { class: 'ai-card-hint', text: 'Copy the prompt and paste it into your AI chat. It reads this page and teaches you.' })
+        el('p', { class: 'ai-card-label', text: 'Learn this page with AI' }),
+        el('p', { class: 'ai-card-hint', text: 'Copy the prompt, paste it into your AI chat. It reads this page and teaches you.' })
       ]),
+      chips,
       btn
     ]);
     header.insertBefore(card, title);
