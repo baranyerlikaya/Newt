@@ -6,14 +6,15 @@
   <script>try{if(self===top&&localStorage.getItem('newt.mode')==='basic'){var d=document.documentElement;d.setAttribute('data-mode','basic');d.style.background='#0b0b0b';d.style.colorScheme='dark'}}catch(e){}</script>
   <title>Limits &amp; Derivatives (power rule, chain rule) · Newt</title>
   <link rel="stylesheet" href="../../lib/katex.min.css">
-  <link rel="stylesheet" href="../../style.css?v=33">
+  <link rel="stylesheet" href="../../style.css?v=36">
   <script defer src="../../lib/katex.min.js"></script>
   <script defer src="../../lib/auto-render.min.js"></script>
-  <script defer src="../../lib/render-math.js?v=33"></script>
-  <script defer src="../../nav.js?v=33"></script>
-  <script defer src="../../assets/glossary.js?v=33"></script>
-  <script defer src="../../app.js?v=33"></script>
-  <script defer src="../../assets/viz.js?v=33"></script>
+  <script defer src="../../lib/render-math.js?v=36"></script>
+  <script defer src="../../nav.js?v=36"></script>
+  <script defer src="../../assets/glossary.js?v=36"></script>
+  <script defer src="../../app.js?v=36"></script>
+  <script defer src="../../assets/viz.js?v=36"></script>
+  <script defer src="../../assets/viz-math.js?v=36"></script>
 </head>
 <body class="layout-doc" data-root="../../" data-topic="limits-derivatives">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -64,6 +65,11 @@ $$f'(x) = \lim_{\Delta x\to 0}\frac{f(x+\Delta x)-f(x)}{\Delta x}.$$
 $$\lim_{x\to x_0} f(x) = f(x_0).$$
 <p>The limit can also be taken from one side only: $x \to x_0^+$ (from the right) or $x \to x_0^-$ (from the left). If the two one-sided limits differ, the function has a jump at $x_0$ and is not continuous there <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 3">3</a></span>.</p>
             </div>
+            <figure class="viz" data-viz="calc" data-params="kind=0,x=1.5" data-hide="kind,n,k,C,xb">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Slide $x$ toward 0 from both sides. $\sin x / x$ gets closer to 1 although the function is undefined at $x = 0$ (open circle).</p>
           </section>
 
           <section class="subsection" id="theory-2">
@@ -89,6 +95,11 @@ $$\frac{d}{dx}x^n = n x^{n-1}.$$
 <p>Together with the rules for sums, constant multiples, products and quotients, the power rule lets you differentiate any polynomial or rational function <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a></span>; <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 4">4</a></span>:</p>
 $$\begin{gathered} (f+g)' = f' + g', \qquad (cf)' = cf', \\ (fg)' = f'g + fg', \qquad \left(\frac{f}{g}\right)' = \frac{f'g - fg'}{g^2}. \end{gathered}$$
             </div>
+            <figure class="viz" data-viz="calc" data-params="kind=1,x=1.2,n=3" data-hide="kind,k,C,xb">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Solid: $x^n$. Dashed: its derivative $n x^{n-1}$. Change $n$ and watch the dashed curve follow the slope of the solid one.</p>
           </section>
 
           <section class="subsection" id="theory-4">
@@ -102,6 +113,11 @@ $$\frac{dy}{dx} = \frac{dy}{du}\,\frac{du}{dx},$$
 $$\frac{d}{dx}f(g(x)) = f'(g(x))\,g'(x).$$
 <p>In words: differentiate the outer function, keep the inside unchanged, then multiply by the derivative of the inside. The order matters, since $f(g(x))$ and $g(f(x))$ are different functions in general <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 5">5</a></span>.</p>
             </div>
+            <figure class="viz" data-viz="calc" data-params="kind=2,x=0.6,k=2" data-hide="kind,n,C,xb">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">For $f(x) = \sin(kx)$ the inner function stretches the curve, so the slope picks up a factor $k$: $f'(x) = k\cos(kx)$.</p>
           </section>
 
           <section class="subsection" id="theory-5">
@@ -110,6 +126,11 @@ $$\frac{d}{dx}f(g(x)) = f'(g(x))\,g'(x).$$
 <p>The derivative of a derivative is the <strong>second derivative</strong>, $f''(x) = \frac{d^2 f}{dx^2}$, and so on for higher orders <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 5">5</a></span>. In mechanics this is how acceleration comes from position: $v = \dot x$ and $a = \dot v = \ddot x$.</p>
 <p>The first two derivatives also locate extreme values. Where $f'(x) = 0$ the tangent is horizontal; if $f'' &lt; 0$ there, the graph is concave and the point is a maximum, and if $f'' &gt; 0$ it is convex and the point is a minimum <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a> <span class="srcref-detail">§Maxima and Minima, §Concave and Convex Functions</span></span>.</p>
             </div>
+            <figure class="viz" data-viz="calc" data-params="kind=3,x=0.8" data-hide="kind,n,k,C,xb">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Solid $f$, dashed $f'$, dotted $f''$. Where $f' = 0$ the solid curve is flat; where $f''> 0$ it bends upward.</p>
           </section>
 
           <aside class="callout callout-note" role="note">

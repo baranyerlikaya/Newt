@@ -1,0 +1,198 @@
+{
+ "limits-derivatives": {
+  "theory-1": [
+   "calc",
+   "kind=0,x=1.5",
+   "kind,n,k,C,xb",
+   "Slide $x$ toward 0 from both sides. $\\sin x / x$ gets closer to 1 although the function is undefined at $x = 0$ (open circle)."
+  ],
+  "theory-3": [
+   "calc",
+   "kind=1,x=1.2,n=3",
+   "kind,k,C,xb",
+   "Solid: $x^n$. Dashed: its derivative $n x^{n-1}$. Change $n$ and watch the dashed curve follow the slope of the solid one."
+  ],
+  "theory-4": [
+   "calc",
+   "kind=2,x=0.6,k=2",
+   "kind,n,C,xb",
+   "For $f(x) = \\sin(kx)$ the inner function stretches the curve, so the slope picks up a factor $k$: $f'(x) = k\\cos(kx)$."
+  ],
+  "theory-5": [
+   "calc",
+   "kind=3,x=0.8",
+   "kind,n,k,C,xb",
+   "Solid $f$, dashed $f'$, dotted $f''$. Where $f' = 0$ the solid curve is flat; where $f''> 0$ it bends upward."
+  ]
+ },
+ "elementary-derivatives": {
+  "theory-1": [
+   "calc",
+   "kind=9,x=1.5",
+   "kind,n,k,C,xb",
+   "Both limits at 0: $\\sin x/x \\to 1$ and $(1 - \\cos x)/x \\to 0$. Slide $x$ toward 0 to see the values settle."
+  ],
+  "theory-2": [
+   "calc",
+   "kind=4,x=1",
+   "kind,n,k,C,xb",
+   "The slope of $\\sin x$ at each point (thin line) equals the height of $\\cos x$ (dashed) there."
+  ],
+  "theory-3": [
+   "calc",
+   "kind=5,x=0.8,k=1",
+   "kind,n,C,xb",
+   "For $e^{kx}$ the slope equals $k$ times the height. At $k = 1$ the function is its own derivative."
+  ],
+  "theory-4": [
+   "calc",
+   "kind=6,x=1.5",
+   "kind,n,k,C,xb",
+   "$\\ln x$ rises steeply near 0 and flattens out; its slope at each point is $1/x$ (dashed)."
+  ],
+  "theory-5": [
+   "calc",
+   "kind=2,x=0.6,k=1.5",
+   "kind,n,C,xb",
+   "The chain rule on $\\sin(kx)$: slope $= k\\cos(kx)$. Change $k$ to see the inner factor."
+  ]
+ },
+ "basic-integrals": {
+  "theory-1": [
+   "calc",
+   "kind=7,x=1,C=0.5",
+   "kind,n,k,xb",
+   "Every curve $x^3/3 + C$ has the same slope $x^2$ (dashed). The constant $C$ only shifts the curve up or down."
+  ],
+  "theory-5": [
+   "calc",
+   "kind=8,xb=3",
+   "kind,x,n,k,C",
+   "Shaded area $A(x)$ grows as $x$ moves right. The slope of the solid curve $A$ equals the height of $f$ (dashed): $A'(x) = f(x)$."
+  ]
+ },
+ "coordinates": {
+  "theory-2": [
+   "polar",
+   "kind=0",
+   "kind,w",
+   "A point in Cartesian coordinates: $x$ and $y$ are its projections on the axes."
+  ],
+  "theory-3": [
+   "polar",
+   "kind=1",
+   "kind,w",
+   "The same point in polar coordinates $(r, \\theta)$: distance from the origin and angle from the $x$ axis."
+  ],
+  "theory-4": [
+   "polar",
+   "kind=2",
+   "kind,w",
+   "The polar unit vectors $\\hat r$ (outward) and $\\hat\\theta$ (counter-clockwise) turn with the point, unlike $\\hat x$ and $\\hat y$."
+  ],
+  "theory-5": [
+   "polar",
+   "kind=3",
+   "kind,th",
+   "Velocity splits into a radial part $\\dot r\\,\\hat r$ and a tangential part $r\\dot\\theta\\,\\hat\\theta$."
+  ]
+ },
+ "exponential-lambda": {
+  "theory-1": [
+   "explam",
+   "kind=0,al=0.7",
+   "kind,om",
+   "The slope of $e^{\\alpha t}$ is $\\alpha$ times its height at every moment, so the derivative is proportional to the function."
+  ],
+  "theory-2": [
+   "explam",
+   "kind=1,al=-0.6",
+   "kind,om",
+   "Real exponent: $\\alpha < 0$ decays, $\\alpha > 0$ grows. Move the slider through 0."
+  ],
+  "theory-3": [
+   "explam",
+   "kind=2,om=2.5",
+   "kind,al",
+   "Imaginary exponent $i\\omega$: $e^{i\\omega t}$ goes around the unit circle; its imaginary part traces a sine wave."
+  ],
+  "theory-4": [
+   "explam",
+   "kind=3,al=-0.35,om=3",
+   "kind",
+   "Complex exponent $\\alpha + i\\omega$: rotation combined with shrinking or growing gives a spiral."
+  ],
+  "theory-5": [
+   "explam",
+   "kind=4,al=-0.4,om=4",
+   "kind",
+   "Taking the real part gives real motion: a cosine inside the envelope $\\pm e^{\\alpha t}$."
+  ]
+ },
+ "homogeneous-odes": {
+  "theory-2": [
+   "explam",
+   "kind=1,al=-0.8",
+   "kind,om",
+   "First order $\\dot x = -a x$ has the solution $x_0 e^{-at}$: pure decay (or growth for the other sign)."
+  ],
+  "theory-3": [
+   "spring",
+   "b=0.3",
+   "",
+   "Second order with constant coefficients: a mass on a spring, $m\\ddot x + b\\dot x + kx = 0$."
+  ],
+  "theory-4": [
+   "spring",
+   "b=3.4,k=2",
+   "",
+   "Strong damping: the real-root case, where the motion creeps back to equilibrium without oscillating."
+  ],
+  "theory-5": [
+   "spring",
+   "b=0",
+   "b",
+   "With no damping the equation is the harmonic oscillator, $\\ddot x = -\\omega^2 x$."
+  ]
+ },
+ "complex-numbers": {
+  "theory-1": [
+   "cplane",
+   "kind=0",
+   "kind,phi",
+   "Adding complex numbers adds their real and imaginary parts, like adding vectors in the plane."
+  ],
+  "theory-2": [
+   "cplane",
+   "kind=1",
+   "kind,c,d,phi",
+   "$z$ and its conjugate $\\bar z$ are mirror images across the real axis; both have the same modulus $|z|$."
+  ],
+  "theory-3": [
+   "cplane",
+   "kind=2",
+   "kind,c,d,phi",
+   "Polar form: modulus $r$ and angle $\\varphi$ describe the same number as $a + ib$."
+  ],
+  "theory-4": [
+   "cplane",
+   "kind=3",
+   "kind,a,b,c,d",
+   "Euler's formula: $e^{i\\varphi} = \\cos\\varphi + i\\sin\\varphi$ is the point on the unit circle at angle $\\varphi$."
+  ],
+  "theory-5": [
+   "cplane",
+   "kind=4",
+   "kind,phi",
+   "Multiplying complex numbers multiplies the moduli and adds the angles."
+  ]
+ },
+ "vectors": {
+  "theory-2": [
+   "vecadd",
+   "",
+   "",
+   "Head-to-tail addition: $\\mathbf A + \\mathbf B$ is the diagonal of the parallelogram. Multiplying by $s$ stretches (or flips) a vector."
+  ]
+ }
+}

@@ -6,14 +6,15 @@
   <script>try{if(self===top&&localStorage.getItem('newt.mode')==='basic'){var d=document.documentElement;d.setAttribute('data-mode','basic');d.style.background='#0b0b0b';d.style.colorScheme='dark'}}catch(e){}</script>
   <title>Derivatives of sin, cos, eˣ, ln · Newt</title>
   <link rel="stylesheet" href="../../lib/katex.min.css">
-  <link rel="stylesheet" href="../../style.css?v=33">
+  <link rel="stylesheet" href="../../style.css?v=36">
   <script defer src="../../lib/katex.min.js"></script>
   <script defer src="../../lib/auto-render.min.js"></script>
-  <script defer src="../../lib/render-math.js?v=33"></script>
-  <script defer src="../../nav.js?v=33"></script>
-  <script defer src="../../assets/glossary.js?v=33"></script>
-  <script defer src="../../app.js?v=33"></script>
-  <script defer src="../../assets/viz.js?v=33"></script>
+  <script defer src="../../lib/render-math.js?v=36"></script>
+  <script defer src="../../nav.js?v=36"></script>
+  <script defer src="../../assets/glossary.js?v=36"></script>
+  <script defer src="../../app.js?v=36"></script>
+  <script defer src="../../assets/viz.js?v=36"></script>
+  <script defer src="../../assets/viz-math.js?v=36"></script>
 </head>
 <body class="layout-doc" data-root="../../" data-topic="elementary-derivatives">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -63,6 +64,11 @@ $$\frac{d}{dx}\sin x = \cos x, \qquad \frac{d}{dx}\cos x = -\sin x.$$
 $$\lim_{\theta\to 0}\frac{\sin\theta}{\theta} = 1, \qquad \lim_{\theta\to 0}\frac{1-\cos\theta}{\theta} = 0.$$
 <p>Picture a unit circle and a small angle $\theta$. The arc has length $\theta$ and the vertical side of the triangle under it has length $\sin\theta$. As $\theta$ shrinks, the arc and that side become almost the same, so their ratio tends to $1$. The gap $1-\cos\theta$ between the triangle and the circle shrinks much faster than $\theta$, so the second ratio tends to $0$ <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 2">2</a></span>.</p>
             </div>
+            <figure class="viz" data-viz="calc" data-params="kind=9,x=1.5" data-hide="kind,n,k,C,xb">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Both limits at 0: $\sin x/x \to 1$ and $(1 - \cos x)/x \to 0$. Slide $x$ toward 0 to see the values settle.</p>
           </section>
 
           <section class="subsection" id="theory-2">
@@ -74,6 +80,11 @@ $$\begin{aligned} &\frac{\sin(x+\Delta x)-\sin x}{\Delta x} \\ &\quad= \sin x\,\
 $$\frac{d}{dx}\sin x = \cos x.$$
 <p>The same steps with $\cos(x+\Delta x) = \cos x\cos\Delta x - \sin x\sin\Delta x$ give $\frac{d}{dx}\cos x = -\sin x$ <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 3">3</a></span>. Applying the quotient rule to $\tan x = \sin x/\cos x$ then gives $\frac{d}{dx}\tan x = \sec^2 x = 1/\cos^2 x$ <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a> <span class="srcref-detail">§Derivatives of Common Functions</span></span>.</p>
             </div>
+            <figure class="viz" data-viz="calc" data-params="kind=4,x=1" data-hide="kind,n,k,C,xb">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">The slope of $\sin x$ at each point (thin line) equals the height of $\cos x$ (dashed) there.</p>
           </section>
 
           <section class="subsection" id="theory-3">
@@ -85,6 +96,11 @@ $$\frac{a^{x+\Delta x}-a^x}{\Delta x} = a^x\,\frac{a^{\Delta x}-1}{\Delta x}.$$
 <p>The slope $M(a)$ grows with $a$. It is less than $1$ for $a = 2$ and more than $1$ for $a = 4$, so there is one base in between with slope exactly $1$. That base is the number $e \approx 2.718$, and for it <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 5">5</a></span></p>
 $$\frac{d}{dx}e^x = e^x.$$
             </div>
+            <figure class="viz" data-viz="calc" data-params="kind=5,x=0.8,k=1" data-hide="kind,n,C,xb">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">For $e^{kx}$ the slope equals $k$ times the height. At $k = 1$ the function is its own derivative.</p>
           </section>
 
           <section class="subsection" id="theory-4">
@@ -94,6 +110,11 @@ $$\frac{d}{dx}e^x = e^x.$$
 $$e^w\,\frac{dw}{dx} = 1 \quad\Longrightarrow\quad \frac{dw}{dx} = \frac{1}{e^w} = \frac{1}{x}.$$
 <p>So $\frac{d}{dx}\ln x = \frac{1}{x}$. This also fixes the slope $M(a)$ from above. Writing $a^x = e^{x\ln a}$ and using the chain rule gives $\frac{d}{dx}a^x = (\ln a)\,a^x$, so $M(a) = \ln a$ <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 5">5</a></span>.</p>
             </div>
+            <figure class="viz" data-viz="calc" data-params="kind=6,x=1.5" data-hide="kind,n,k,C,xb">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">$\ln x$ rises steeply near 0 and flattens out; its slope at each point is $1/x$ (dashed).</p>
           </section>
 
           <section class="subsection" id="theory-5">
@@ -103,6 +124,11 @@ $$e^w\,\frac{dw}{dx} = 1 \quad\Longrightarrow\quad \frac{dw}{dx} = \frac{1}{e^w}
 $$\begin{gathered} \frac{d}{dt}e^{kt} = k\,e^{kt}, \\ \frac{d}{dt}\sin(\omega t+\varphi) = \omega\cos(\omega t+\varphi), \\ \frac{d}{dt}\cos(\omega t+\varphi) = -\omega\sin(\omega t+\varphi). \end{gathered}$$
 <p>Differentiating $\sin$ or $\cos$ twice brings back the same function times $-\omega^2$. That is exactly the equation of simple harmonic motion, $\ddot x = -\omega^2 x$ (see Example 2) <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a> <span class="srcref-detail">Worked Example 5(c)</span></span>.</p>
             </div>
+            <figure class="viz" data-viz="calc" data-params="kind=2,x=0.6,k=1.5" data-hide="kind,n,C,xb">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">The chain rule on $\sin(kx)$: slope $= k\cos(kx)$. Change $k$ to see the inner factor.</p>
           </section>
 
           <aside class="callout callout-note" role="note">

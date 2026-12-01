@@ -95,7 +95,10 @@
 
     var params = def.params || {};
     var target = {}, cur = {};
-    Object.keys(params).forEach(function (k) { target[k] = cur[k] = params[k].value; });
+    // data-params="k=4,m=0.5" overrides start values; data-hide="g,m" drops those sliders.
+    var over = {}, hide = (fig.getAttribute('data-hide') || '').split(',');
+    (fig.getAttribute('data-params') || '').split(',').forEach(function (kv) { var a = kv.split('='); if (a.length === 2) over[a[0].trim()] = +a[1]; });
+    Object.keys(params).forEach(function (k) { target[k] = cur[k] = over[k] != null ? over[k] : params[k].value; });
 
     var playBtn = document.createElement('button');
     playBtn.type = 'button';
@@ -112,7 +115,8 @@
     clock.className = 'viz-time';
 
     Object.keys(params).forEach(function (k) {
-      var p = params[k];
+      if (hide.indexOf(k) >= 0) return;
+      var p = Object.assign({}, params[k], { value: cur[k] });
       var wrap = document.createElement('label');
       wrap.className = 'viz-param';
       var name = document.createElement('span');
@@ -1226,6 +1230,7 @@
   });
 
   function start() { document.querySelectorAll('.viz[data-viz]').forEach(mount); }
+  // Wait for DOMContentLoaded so scripts loaded after this one (viz-*.js) can register first.
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-  else start();
+  else setTimeout(start, 0);
 })();

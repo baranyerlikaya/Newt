@@ -6,14 +6,15 @@
   <script>try{if(self===top&&localStorage.getItem('newt.mode')==='basic'){var d=document.documentElement;d.setAttribute('data-mode','basic');d.style.background='#0b0b0b';d.style.colorScheme='dark'}}catch(e){}</script>
   <title>e^(λt) for real and complex λ · Newt</title>
   <link rel="stylesheet" href="../../lib/katex.min.css">
-  <link rel="stylesheet" href="../../style.css?v=33">
+  <link rel="stylesheet" href="../../style.css?v=36">
   <script defer src="../../lib/katex.min.js"></script>
   <script defer src="../../lib/auto-render.min.js"></script>
-  <script defer src="../../lib/render-math.js?v=33"></script>
-  <script defer src="../../nav.js?v=33"></script>
-  <script defer src="../../assets/glossary.js?v=33"></script>
-  <script defer src="../../app.js?v=33"></script>
-  <script defer src="../../assets/viz.js?v=33"></script>
+  <script defer src="../../lib/render-math.js?v=36"></script>
+  <script defer src="../../nav.js?v=36"></script>
+  <script defer src="../../assets/glossary.js?v=36"></script>
+  <script defer src="../../app.js?v=36"></script>
+  <script defer src="../../assets/viz.js?v=36"></script>
+  <script defer src="../../assets/viz-math.js?v=36"></script>
 </head>
 <body class="layout-doc" data-root="../../" data-topic="exponential-lambda">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,6 +67,11 @@ $$\frac{d}{dt}e^{\lambda t} = \lambda\,e^{\lambda t}.$$
 <p>Read the other way round: $x(t) = e^{\lambda t}$ is the solution of $\dot x = \lambda x$ with $x(0) = 1$. Its rate of change is always proportional to its current value, with factor $\lambda$. MIT's notes call this the <strong>exponential principle</strong> and use it as the definition of $e^{\lambda t}$, so that it holds for complex $\lambda$ too <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 2">2</a> <span class="srcref-detail">§6.1, §6.2</span></span>.</p>
 <p>An exponential is never zero. That is what lets you cancel it when you substitute $e^{\lambda t}$ into a linear equation of motion <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 2">2</a> <span class="srcref-detail">§6.1</span></span>.</p>
             </div>
+            <figure class="viz" data-viz="explam" data-params="kind=0,al=0.7" data-hide="kind,om">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">The slope of $e^{\alpha t}$ is $\alpha$ times its height at every moment, so the derivative is proportional to the function.</p>
           </section>
 
           <section class="subsection" id="theory-2">
@@ -73,6 +79,11 @@ $$\frac{d}{dt}e^{\lambda t} = \lambda\,e^{\lambda t}.$$
             <div>
 <p>If $\lambda$ is real, $e^{\lambda t}$ is a positive real function. For $\lambda &gt; 0$ it grows exponentially, and for $\lambda &lt; 0$ it decays towards zero. A particle with position $x(t) = e^{\lambda t}$ always has velocity $\lambda x$: proportional to its position <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a></span>.</p>
             </div>
+            <figure class="viz" data-viz="explam" data-params="kind=1,al=-0.6" data-hide="kind,om">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Real exponent: $\alpha < 0$ decays, $\alpha > 0$ grows. Move the slider through 0.</p>
           </section>
 
           <section class="subsection" id="theory-3">
@@ -83,6 +94,11 @@ $$e^{i\omega t} = \cos\omega t + i\sin\omega t.$$
 <p>This point has modulus $1$ for all $t$, so it moves around the unit circle in the complex plane with angular velocity $\omega$ (counterclockwise for $\omega &gt; 0$) <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 2">2</a> <span class="srcref-detail">§6.3</span></span>. Its real part $\cos\omega t$ and imaginary part $\sin\omega t$ are oscillations along two perpendicular axes; together they make the circular motion <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a></span>.</p>
 <p>The derivative is $\frac{d}{dt}e^{i\omega t} = i\omega\,e^{i\omega t}$. The factor $i$ turns the velocity $90^\circ$ from the position, exactly as in uniform circular motion, and $|\dot z| = \omega|z|$ <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a></span>.</p>
             </div>
+            <figure class="viz" data-viz="explam" data-params="kind=2,om=2.5" data-hide="kind,al">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Imaginary exponent $i\omega$: $e^{i\omega t}$ goes around the unit circle; its imaginary part traces a sine wave.</p>
           </section>
 
           <section class="subsection" id="theory-4">
@@ -98,6 +114,11 @@ $$e^{(\alpha+i\omega)t} = e^{\alpha t}\left(\cos\omega t + i\sin\omega t\right).
 </ul>
 <p>This is the combination of exponential growth or decay with oscillation, and it is what damped oscillators look like <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a></span>; <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 2">2</a> <span class="srcref-detail">§6.3</span></span>.</p>
             </div>
+            <figure class="viz" data-viz="explam" data-params="kind=3,al=-0.35,om=3" data-hide="kind">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Complex exponent $\alpha + i\omega$: rotation combined with shrinking or growing gives a spiral.</p>
           </section>
 
           <section class="subsection" id="theory-5">
@@ -106,6 +127,11 @@ $$e^{(\alpha+i\omega)t} = e^{\alpha t}\left(\cos\omega t + i\sin\omega t\right).
 <p>Physical positions are real. The bridge is the <strong>reality principle</strong>: if a complex function $z = x + iy$ solves a linear equation whose coefficients are real, then its real part $x$ and its imaginary part $y$ are each real solutions <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 2">2</a> <span class="srcref-detail">§6.2</span></span>. This works because differentiation acts on the real and imaginary parts separately.</p>
 <p>So from $e^{(\alpha+i\omega)t}$ you get the two real functions $e^{\alpha t}\cos\omega t$ and $e^{\alpha t}\sin\omega t$. In practice: do the calculation with one complex exponential, and take the real part at the end <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a> <span class="srcref-detail">Worked Example "Oscillatory Motion and the Complex Exponential"</span></span>; <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 2">2</a> <span class="srcref-detail">§6.2</span></span>.</p>
             </div>
+            <figure class="viz" data-viz="explam" data-params="kind=4,al=-0.4,om=4" data-hide="kind">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Taking the real part gives real motion: a cosine inside the envelope $\pm e^{\alpha t}$.</p>
           </section>
 
           <aside class="callout callout-note" role="note">

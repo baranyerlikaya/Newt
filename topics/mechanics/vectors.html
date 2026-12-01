@@ -6,14 +6,15 @@
   <script>try{if(self===top&&localStorage.getItem('newt.mode')==='basic'){var d=document.documentElement;d.setAttribute('data-mode','basic');d.style.background='#0b0b0b';d.style.colorScheme='dark'}}catch(e){}</script>
   <title>Vectors: Dot &amp; Cross Product · Newt</title>
   <link rel="stylesheet" href="../../lib/katex.min.css">
-  <link rel="stylesheet" href="../../style.css?v=33">
+  <link rel="stylesheet" href="../../style.css?v=36">
   <script defer src="../../lib/katex.min.js"></script>
   <script defer src="../../lib/auto-render.min.js"></script>
-  <script defer src="../../lib/render-math.js?v=33"></script>
-  <script defer src="../../nav.js?v=33"></script>
-  <script defer src="../../assets/glossary.js?v=33"></script>
-  <script defer src="../../app.js?v=33"></script>
-  <script defer src="../../assets/viz.js?v=33"></script>
+  <script defer src="../../lib/render-math.js?v=36"></script>
+  <script defer src="../../nav.js?v=36"></script>
+  <script defer src="../../assets/glossary.js?v=36"></script>
+  <script defer src="../../app.js?v=36"></script>
+  <script defer src="../../assets/viz.js?v=36"></script>
+  <script defer src="../../assets/viz-math.js?v=36"></script>
 </head>
 <body class="layout-doc" data-root="../../" data-topic="vectors">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -74,6 +75,11 @@
 $$\begin{aligned}\mathbf A + \mathbf B &= (A_x + B_x)\hat\imath + (A_y + B_y)\hat\jmath \\ &\quad + (A_z + B_z)\hat k, \\ c\mathbf A &= cA_x\hat\imath + cA_y\hat\jmath + cA_z\hat k.\end{aligned}$$
 <p>A <strong>unit vector</strong> in the direction of $\mathbf A$ is $\hat{\mathbf a} = \mathbf A/|\mathbf A|$ <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a> <span class="srcref-detail">§Unit Vectors</span></span>.</p>
             </div>
+            <figure class="viz" data-viz="vecadd">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Head-to-tail addition: $\mathbf A + \mathbf B$ is the diagonal of the parallelogram. Multiplying by $s$ stretches (or flips) a vector.</p>
           </section>
 
           <section class="subsection" id="theory-3">

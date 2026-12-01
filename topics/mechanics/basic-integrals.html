@@ -6,14 +6,15 @@
   <script>try{if(self===top&&localStorage.getItem('newt.mode')==='basic'){var d=document.documentElement;d.setAttribute('data-mode','basic');d.style.background='#0b0b0b';d.style.colorScheme='dark'}}catch(e){}</script>
   <title>Basic Integrals (power rule, trig) · Newt</title>
   <link rel="stylesheet" href="../../lib/katex.min.css">
-  <link rel="stylesheet" href="../../style.css?v=33">
+  <link rel="stylesheet" href="../../style.css?v=36">
   <script defer src="../../lib/katex.min.js"></script>
   <script defer src="../../lib/auto-render.min.js"></script>
-  <script defer src="../../lib/render-math.js?v=33"></script>
-  <script defer src="../../nav.js?v=33"></script>
-  <script defer src="../../assets/glossary.js?v=33"></script>
-  <script defer src="../../app.js?v=33"></script>
-  <script defer src="../../assets/viz.js?v=33"></script>
+  <script defer src="../../lib/render-math.js?v=36"></script>
+  <script defer src="../../nav.js?v=36"></script>
+  <script defer src="../../assets/glossary.js?v=36"></script>
+  <script defer src="../../app.js?v=36"></script>
+  <script defer src="../../assets/viz.js?v=36"></script>
+  <script defer src="../../assets/viz-math.js?v=36"></script>
 </head>
 <body class="layout-doc" data-root="../../" data-topic="basic-integrals">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -68,6 +69,11 @@
 <p>The <strong>indefinite integral</strong> is the notation for this whole family. Here $F$ is any antiderivative of $f$ <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a> <span class="srcref-detail">§Indefinite Integrals</span></span>:</p>
 $$\int f(x)\,dx = F(x) + C.$$
             </div>
+            <figure class="viz" data-viz="calc" data-params="kind=7,x=1,C=0.5" data-hide="kind,n,k,xb">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Every curve $x^3/3 + C$ has the same slope $x^2$ (dashed). The constant $C$ only shifts the curve up or down.</p>
           </section>
 
           <section class="subsection" id="theory-2">
@@ -107,6 +113,11 @@ $$\int_a^b f(x)\,dx = F(b) - F(a) = \Big[F(x)\Big]_a^b.$$
 <p>In mechanics the most important case is velocity. Since $v = \dot x$, the theorem says $\int_{t_1}^{t_2} v\,dt = x(t_2) - x(t_1)$: integrating velocity over time gives the <strong>displacement</strong> <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 4">4</a></span>. In the same way, integrating acceleration gives the change in velocity.</p>
 <p>Two useful properties: integrals over adjacent intervals add, $\int_a^b f\,dx + \int_b^c f\,dx = \int_a^c f\,dx$, and swapping the limits changes the sign, $\int_b^a f\,dx = -\int_a^b f\,dx$ <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 4">4</a></span>.</p>
             </div>
+            <figure class="viz" data-viz="calc" data-params="kind=8,xb=3" data-hide="kind,x,n,k,C">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Shaded area $A(x)$ grows as $x$ moves right. The slope of the solid curve $A$ equals the height of $f$ (dashed): $A'(x) = f(x)$.</p>
           </section>
 
           <aside class="callout callout-note" role="note">

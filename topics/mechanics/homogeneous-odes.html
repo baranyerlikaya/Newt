@@ -6,14 +6,15 @@
   <script>try{if(self===top&&localStorage.getItem('newt.mode')==='basic'){var d=document.documentElement;d.setAttribute('data-mode','basic');d.style.background='#0b0b0b';d.style.colorScheme='dark'}}catch(e){}</script>
   <title>1st and 2nd Order Homogeneous ODEs · Newt</title>
   <link rel="stylesheet" href="../../lib/katex.min.css">
-  <link rel="stylesheet" href="../../style.css?v=33">
+  <link rel="stylesheet" href="../../style.css?v=36">
   <script defer src="../../lib/katex.min.js"></script>
   <script defer src="../../lib/auto-render.min.js"></script>
-  <script defer src="../../lib/render-math.js?v=33"></script>
-  <script defer src="../../nav.js?v=33"></script>
-  <script defer src="../../assets/glossary.js?v=33"></script>
-  <script defer src="../../app.js?v=33"></script>
-  <script defer src="../../assets/viz.js?v=33"></script>
+  <script defer src="../../lib/render-math.js?v=36"></script>
+  <script defer src="../../nav.js?v=36"></script>
+  <script defer src="../../assets/glossary.js?v=36"></script>
+  <script defer src="../../app.js?v=36"></script>
+  <script defer src="../../assets/viz.js?v=36"></script>
+  <script defer src="../../assets/viz-math.js?v=36"></script>
 </head>
 <body class="layout-doc" data-root="../../" data-topic="homogeneous-odes">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -79,6 +80,11 @@ $$x(t) = c\,e^{-\int_a^t p(\tau)\,d\tau}, \qquad c = x(a).$$
 <p>If $p$ is a constant, this is simply $x = c\,e^{-pt}$. Equivalently, $\dot x = \lambda x$ has the solution $x = x(0)\,e^{\lambda t}$: growth for $\lambda &gt; 0$, decay for $\lambda &lt; 0$ <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 2">2</a> <span class="srcref-detail">§3.1, §6.1</span></span>.</p>
 <p>Because an exponential is never zero, a solution is either zero everywhere or never zero <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 2">2</a> <span class="srcref-detail">§3.1</span></span>.</p>
             </div>
+            <figure class="viz" data-viz="explam" data-params="kind=1,al=-0.8" data-hide="kind,om">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">First order $\dot x = -a x$ has the solution $x_0 e^{-at}$: pure decay (or growth for the other sign).</p>
           </section>
 
           <section class="subsection" id="theory-3">
@@ -88,6 +94,11 @@ $$x(t) = c\,e^{-\int_a^t p(\tau)\,d\tau}, \qquad c = x(a).$$
 $$\lambda^2 + b\lambda + c = 0, \qquad \lambda_{1,2} = \frac{-b \pm \sqrt{b^2 - 4c}}{2}.$$
 <p>Each root gives a solution $e^{\lambda t}$, and by superposition the general solution is a combination of two independent ones. What it looks like depends on the roots.</p>
             </div>
+            <figure class="viz" data-viz="spring" data-params="b=0.3">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Second order with constant coefficients: a mass on a spring, $m\ddot x + b\dot x + kx = 0$.</p>
           </section>
 
           <section class="subsection" id="theory-4">
@@ -98,6 +109,11 @@ $$\lambda^2 + b\lambda + c = 0, \qquad \lambda_{1,2} = \frac{-b \pm \sqrt{b^2 - 
 $$\begin{aligned}x &= e^{\alpha t}\left(C\cos\omega t + D\sin\omega t\right) \\ &= R\,e^{\alpha t}\cos(\omega t + \phi).\end{aligned}$$
 <p><strong>Repeated root</strong> $\lambda_1 = \lambda_2 = \lambda$ ($b^2 = 4c$): $e^{\lambda t}$ is only one solution. The second is $t\,e^{\lambda t}$, so $x = (A + Bt)\,e^{\lambda t}$ <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a> <span class="srcref-detail">§Critically Damped Oscillations</span></span>.</p>
             </div>
+            <figure class="viz" data-viz="spring" data-params="b=3.4,k=2">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Strong damping: the real-root case, where the motion creeps back to equilibrium without oscillating.</p>
           </section>
 
           <section class="subsection" id="theory-5">
@@ -113,6 +129,11 @@ $$\ddot x + \omega_0^2 x = 0, \qquad \omega_0 = \sqrt{k/m}.$$
 <li><strong>overdamped</strong> ($\gamma &gt; \omega_0$): $x = A\,e^{\lambda_1 t} + B\,e^{\lambda_2 t}$ with both $\lambda$ negative.</li>
 </ul>
             </div>
+            <figure class="viz" data-viz="spring" data-params="b=0" data-hide="b">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">With no damping the equation is the harmonic oscillator, $\ddot x = -\omega^2 x$.</p>
           </section>
 
           <aside class="callout callout-note" role="note">
