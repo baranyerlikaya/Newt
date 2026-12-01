@@ -1811,7 +1811,7 @@ html.vt-liquid *::after { transition: none !important; }
 }
 .ai-card-text { flex: 1; min-width: 0; }
 .ai-card-label { margin: 0 0 6px; font-size: 13px; font-weight: 600; line-height: 1.4; }
-.ai-card-prompt { margin: 0; font-family: 'Geist Mono', monospace; font-size: 12.5px; line-height: 1.55; color: var(--ink-3); }
+.ai-card-hint { margin: 0; font-family: 'Geist Mono', monospace; font-size: 12.5px; line-height: 1.55; color: var(--ink-3); }
 .ai-card-copy {
   flex: none;
   padding: 8px 14px;
