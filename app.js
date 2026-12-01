@@ -421,6 +421,27 @@
     top.appendChild(group);
   }
 
+  function buildAiCard() {
+    var header = document.querySelector('.doc-header');
+    if (!header) return;
+    var prompt = 'Open ' + location.href.split('#')[0] + ' and teach me this topic. Use that page as your source and follow its structure. Check its claims against its references before relying on them, and tell me if anything looks wrong.';
+    var text = el('p', { class: 'ai-card-prompt', text: prompt });
+    var btn = el('button', { type: 'button', class: 'ai-card-copy', text: 'Copy prompt' });
+    btn.addEventListener('click', function () {
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy prompt'; }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(prompt).then(done, function () {});
+      else { var r = document.createRange(); r.selectNodeContents(text); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); try { document.execCommand('copy'); done(); } catch (e) {} }
+    });
+    var card = el('aside', { class: 'ai-card', 'aria-label': 'Learn this page with AI' }, [
+      el('div', { class: 'ai-card-text' }, [
+        el('p', { class: 'ai-card-label', text: 'Learn this page with AI' }),
+        text
+      ]),
+      btn
+    ]);
+    header.parentNode.insertBefore(card, header.nextSibling);
+  }
+
   function buildPrevNext() {
     var nav = document.querySelector('.prevnext');
     if (!nav) return;
@@ -824,6 +845,7 @@
   buildSidebar();
   buildBreadcrumb();
   buildModeSwitch();
+  buildAiCard();
   buildPrevNext();
   buildHome();
   buildSources();
