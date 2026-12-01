@@ -1851,3 +1851,33 @@ html.vt-liquid *::after { transition: none !important; }
 .ai-card-copy:hover { opacity: 0.85; }
 .ai-card-copy:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 @media (max-width: 560px) { .ai-card-hint { display: none; } }
+
+.doc-controls { display: flex; flex: none; align-items: center; gap: 8px; }
+.defs-toggle {
+  height: 34px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: rgba(var(--fg-rgb), 0.05);
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--dur-small) var(--smooth), color var(--dur-small) var(--smooth);
+}
+.defs-toggle:hover { color: var(--ink); }
+.defs-toggle[aria-pressed='true'] { background: var(--ink); color: var(--white); }
+.defs-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.defs { margin: 0; }
+.def {
+  display: grid;
+  grid-template-columns: minmax(140px, 200px) 1fr;
+  gap: 4px 24px;
+  padding: 14px 0;
+  border-top: 1px solid var(--grey-2);
+}
+.def:last-child { border-bottom: 1px solid var(--grey-2); }
+.def dt { font-weight: 600; }
+.def dd { margin: 0; color: var(--ink-2); }
+@media (max-width: 640px) { .def { grid-template-columns: 1fr; } }

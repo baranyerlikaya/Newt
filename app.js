@@ -398,6 +398,59 @@
     vt.finished.finally(function () { root.classList.remove('vt-liquid'); });
   }
 
+  var DEFS_KEY = 'newt.defs';
+
+  function pageText() {
+    var parts = [];
+    document.querySelectorAll('.doc-lede, .doc-section:not(#definitions):not(#references)').forEach(function (n) {
+      var c = n.cloneNode(true);
+      c.querySelectorAll('.katex, .srcrefs').forEach(function (k) { k.remove(); });
+      parts.push(c.textContent);
+    });
+    return parts.join(' ');
+  }
+
+  function buildDefinitions() {
+    var G = window.NEWT_GLOSSARY || [];
+    var text = pageText();
+    var hits = [];
+    G.forEach(function (g) {
+      var words = [g[0]].concat(g.slice(2)).map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/[–-]/g, '[–-]'); });
+      var m = new RegExp('(^|[^\\p{L}\\p{N}])(' + words.join('|') + ')(?![\\p{L}\\p{N}])', 'iu').exec(text);
+      if (m) hits.push({ at: m.index, g: g });
+    });
+    hits.sort(function (a, b) { return a.at - b.at; });
+    var list = el('dl', { class: 'defs' });
+    hits.forEach(function (h) {
+      list.appendChild(el('div', { class: 'def' }, [el('dt', { text: h.g[0] }), el('dd', { text: h.g[1] })]));
+    });
+    if (!hits.length) list.appendChild(el('p', { text: 'No glossary terms found on this page.' }));
+    return el('section', { class: 'doc-section', id: 'definitions', 'aria-labelledby': 'definitions-h' }, [
+      el('h2', { id: 'definitions-h', text: 'Definitions' }),
+      list
+    ]);
+  }
+
+  function setDefinitions(on) {
+    var old = document.getElementById('definitions');
+    var oldToc = document.querySelector('.toc li[data-defs]');
+    if (old) old.remove();
+    if (oldToc) oldToc.remove();
+    try { localStorage.setItem(DEFS_KEY, on ? '1' : '0'); } catch (e) {}
+    document.querySelectorAll('.defs-toggle').forEach(function (b) { b.setAttribute('aria-pressed', String(on)); });
+    if (!on) return;
+    var first = document.querySelector('.doc .doc-section');
+    if (!first) return;
+    var sec = buildDefinitions();
+    first.parentNode.insertBefore(sec, first);
+    var toc = document.querySelector('.toc ul');
+    if (toc) toc.insertBefore(el('li', { 'data-defs': '' }, [el('a', { href: '#definitions', text: 'Definitions' })]), toc.firstChild);
+    // During load, render-math.js typesets the whole page on DOMContentLoaded, this section included.
+    if (document.readyState !== 'loading' && typeof renderMathInElement === 'function') {
+      renderMathInElement(sec, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false });
+    }
+  }
+
   function buildModeSwitch() {
     var header = document.querySelector('.doc-header');
     var crumbs = header && header.querySelector('.breadcrumb');
@@ -415,10 +468,17 @@
       });
       group.appendChild(b);
     });
+    var defsOn = false;
+    try { defsOn = localStorage.getItem(DEFS_KEY) === '1'; } catch (e) {}
+    var defsBtn = el('button', { type: 'button', class: 'defs-toggle', 'aria-pressed': 'false', text: 'Definitions' });
+    defsBtn.addEventListener('click', function () {
+      setDefinitions(defsBtn.getAttribute('aria-pressed') !== 'true');
+    });
     var top = el('div', { class: 'doc-topline' });
     header.insertBefore(top, crumbs);
     top.appendChild(crumbs);
-    top.appendChild(group);
+    top.appendChild(el('div', { class: 'doc-controls' }, [defsBtn, group]));
+    if (defsOn) setDefinitions(true);
   }
 
   // Brand marks from simple-icons (CC0), drawn in the page ink colour.

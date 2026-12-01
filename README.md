@@ -50,6 +50,14 @@ Every topic page has a **Full / Basic** switch next to the breadcrumb. Basic mod
 
 Put `data-level` on any section, paragraph or table-of-contents item to control where it appears. The choice is remembered across pages.
 
+## Definitions
+
+The **Definitions** button next to Full / Basic adds a Definitions section to the top of the page. Entries come from the shared glossary in `assets/glossary.js`: a page shows every term (or extra match phrase) that appears in its text, in order of first appearance. To add a term, append `['Term', 'Definition with $math$', 'other phrase', ...]`. The choice is remembered across pages.
+
+## AI card
+
+Each topic page has a "Learn this page with AI" card above the title. **Copy prompt** copies a short prompt with the page URL. A hidden `#ai-briefing` block in every page tells the AI to verify the page against its references; `tools/add-ai-briefing.mjs` inserts it into new pages.
+
 ## Visualizations
 
 Each topic page has a **Visualization** section. To turn it on, set `data-viz` on the figure to a registered simulation and replace the `[Caption]` slot:
