@@ -197,13 +197,33 @@
         var kindName = e2 < 0.02 ? 'circle' : e2 < 0.995 ? 'ellipse' : e2 < 1.005 ? 'parabola' : 'hyperbola';
         D.label(c, 'e = ' + fx(e2) + ': ' + kindName, 16, 18, 'left', INK);
         D.label(c, e2 < 1 ? 'E < 0, bound' : e2 < 1.005 ? 'E = 0, just escapes' : 'E > 0, unbound', 16, 38);
+      } else if (kind === 5) {
+        var e5 = p.e2, p5 = 1, ext5 = e5 < 1 ? p5 / (1 - e5) : 5, u5 = Math.min(w * 0.46, h * 0.46) / Math.min(ext5, 5) * 0.9;
+        var ox5 = e5 < 1 ? w / 2 + (p5 / (1 - e5 * e5)) * e5 * u5 : w * 0.7, oy5 = h / 2;
+        conic(e5, p5, u5, ox5, oy5, FAINT, 1.25);
+        var lim5 = e5 > 1 ? Math.acos(-1 / e5) * 0.92 : PI, th5 = -lim5 + 2 * lim5 * ((t * 0.12) % 1);
+        c.beginPath(); for (var i5 = 0; i5 <= 80; i5++) { var tq = -lim5 + (th5 + lim5) * i5 / 80, rq = p5 / (1 + e5 * Math.cos(tq)); if (i5) c.lineTo(ox5 + rq * Math.cos(tq) * u5, oy5 - rq * Math.sin(tq) * u5); else c.moveTo(ox5 + rq * Math.cos(tq) * u5, oy5 - rq * Math.sin(tq) * u5); }
+        c.strokeStyle = INK; c.lineWidth = 2.25; c.stroke();
+        var r5 = p5 / (1 + e5 * Math.cos(th5));
+        D.line(c, ox5, oy5, ox5 + r5 * Math.cos(th5) * u5, oy5 - r5 * Math.sin(th5) * u5, MUTED, 1.25); D.dot(c, ox5, oy5, 6, INK); D.dot(c, ox5 + r5 * Math.cos(th5) * u5, oy5 - r5 * Math.sin(th5) * u5, 5, INK);
+        D.label(c, 'r(θ) = p / (1 + e cos θ):  θ = ' + Math.round(th5 * 180 / PI) + '°,  r = ' + fx(r5), 16, 18, 'left', INK);
+        D.label(c, 'the orbit is drawn by letting θ run; the radius vector gives r', 16, 38);
+      } else if (kind === 6) {
+        var a6 = 1, u6 = Math.min(w, h) / 2 / 1.5 * 0.9, ox6 = w / 2, oy6 = h / 2;
+        [0, 0.4, 0.7, 0.9].forEach(function (ee) {
+          var p6 = a6 * (1 - ee * ee); c.beginPath();
+          for (var i6 = 0; i6 <= 240; i6++) { var th6 = 2 * PI * i6 / 240, r6 = p6 / (1 + ee * Math.cos(th6)), x6 = ox6 + (r6 * Math.cos(th6) + a6 * ee) * u6, y6 = oy6 - r6 * Math.sin(th6) * u6; if (i6) c.lineTo(x6, y6); else c.moveTo(x6, y6); }
+          var cur = Math.abs(ee - p.e) < 0.2; c.strokeStyle = cur ? INK : FAINT; c.lineWidth = cur ? 2.25 : 1.25; c.stroke();
+        });
+        D.label(c, 'same energy → same semi-major axis a = −GMm / 2E', 16, 18, 'left', INK);
+        D.label(c, 'e = 0, 0.4, 0.7, 0.9: different L, different shape, same a', 16, 38);
       } else {
         var e3 = p.e2, xr4 = [-PI, PI], yr4 = [0, 3.2], A4 = axes(w, h, xr4, yr4, 36);
         D.line(c, A4.X(-PI), A4.Y(1), A4.X(PI), A4.Y(1), MUTED, 1, [4, 4]);
         D.plot(c, function (th) { return Math.max(0, 1 + e3 * Math.cos(th)); }, -PI, PI, A4.X, A4.Y, INK, 2);
         D.label(c, 'u(θ) = 1/r = (1 + e cos θ) / p   e = ' + fx(e3), 48, 18, 'left', INK);
         D.label(c, 'dashed: 1/p. u is a shifted cosine; u → 0 means r → ∞', 48, 38);
-        D.label(c, 'θ', A4.X(PI), A4.Y(0) - 12, 'right');
+        D.label(c, '−π', A4.X(-PI) + 10, A4.Y(0) - 12, 'left'); D.label(c, '0', A4.X(0), A4.Y(0) - 12, 'center'); D.label(c, 'π', A4.X(PI) - 4, A4.Y(0) - 12, 'right'); D.label(c, '1/p', A4.X(-PI) + 10, A4.Y(1) - 12, 'left');
       }
     }
   });
@@ -398,7 +418,7 @@
       };
       if (kind === 3) {
         c.save(); c.beginPath(); c.rect(0, 52, w, h - 52); c.clip();
-        for (var i = -4; i <= 4; i++) if (i) drawPath(i * 0.6, i < 0 ? MUTED : INK, 1.5);
+        for (var i = -3; i <= 3; i++) if (i) drawPath(i * 0.9, i < 0 ? MUTED : INK, 1.5);
         c.restore();
         D.label(c, 'a beam of particles: small b is deflected most', 16, 18, 'left', INK);
         D.label(c, 'each path is one value of the impact parameter b', 16, 38);

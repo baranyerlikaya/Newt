@@ -6,15 +6,15 @@
   <script>try{if(self===top&&localStorage.getItem('newt.mode')==='basic'){var d=document.documentElement;d.setAttribute('data-mode','basic');d.style.background='#0b0b0b';d.style.colorScheme='dark'}}catch(e){}</script>
   <title>Orbit Equation and Kepler Orbits · Newt</title>
   <link rel="stylesheet" href="../../lib/katex.min.css">
-  <link rel="stylesheet" href="../../style.css?v=42">
+  <link rel="stylesheet" href="../../style.css?v=44">
   <script defer src="../../lib/katex.min.js"></script>
   <script defer src="../../lib/auto-render.min.js"></script>
-  <script defer src="../../lib/render-math.js?v=42"></script>
-  <script defer src="../../nav.js?v=42"></script>
-  <script defer src="../../assets/glossary.js?v=42"></script>
-  <script defer src="../../app.js?v=42"></script>
-  <script defer src="../../assets/viz.js?v=42"></script>
-  <script defer src="../../assets/viz-orbits.js?v=42"></script>
+  <script defer src="../../lib/render-math.js?v=44"></script>
+  <script defer src="../../nav.js?v=44"></script>
+  <script defer src="../../assets/glossary.js?v=44"></script>
+  <script defer src="../../app.js?v=44"></script>
+  <script defer src="../../assets/viz.js?v=44"></script>
+  <script defer src="../../assets/viz-orbits.js?v=44"></script>
 </head>
 <body class="layout-doc" data-root="../../" data-topic="orbit-equation">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -69,7 +69,7 @@ $$r(\theta) = \frac{p}{1 + e\cos\theta}.$$
 $$\frac{d\theta}{dr} = \frac{L/(\mu r^2)}{\pm\sqrt{(2/\mu)[E - U_{\text{eff}}(r)]}}.$$
 <p>Integrating gives the orbit $\theta(r)$ or, inverted, $r(\theta)$ — the shape of the path in space, with time removed.</p>
             </div>
-            <figure class="viz" data-viz="orbit" data-params="kind=3,e2=0.6" data-hide="kind,e,a">
+            <figure class="viz" data-viz="orbit" data-params="kind=5,e2=0.6" data-hide="kind,e,a">
               <div class="viz-stage"></div>
               <figcaption class="viz-bar"></figcaption>
             </figure>
@@ -121,7 +121,7 @@ $$e = \sqrt{1 + \frac{2EL^2}{\mu k^2}}.$$
 $$a = -\frac{k}{2E}, \qquad E = -\frac{k}{2a}.$$
 <p>So the orbit's energy depends only on $a$, not $L$ or $e$. All orbits with the same semi-major axis have the same energy and the same period (Kepler's third law).</p>
             </div>
-            <figure class="viz" data-viz="orbit" data-params="kind=3,e2=0.3" data-hide="kind,e,a">
+            <figure class="viz" data-viz="orbit" data-params="kind=6,e=0.5" data-hide="kind,e2,a">
               <div class="viz-stage"></div>
               <figcaption class="viz-bar"></figcaption>
             </figure>

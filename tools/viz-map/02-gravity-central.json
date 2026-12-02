@@ -145,7 +145,7 @@
  "orbit-equation": {
   "theory-1": [
    "orbit",
-   "kind=3,e2=0.6",
+   "kind=5,e2=0.6",
    "kind,e,a",
    "Integrating the orbit equation gives $r(\\theta)$: a conic section with the force centre at a focus."
   ],
@@ -163,9 +163,9 @@
   ],
   "theory-4": [
    "orbit",
-   "kind=3,e2=0.3",
-   "kind,e,a",
-   "The semi-major axis depends only on the energy, $a = -GMm/2E$; the eccentricity also depends on $L$."
+   "kind=6,e=0.5",
+   "kind,e2,a",
+   "The semi-major axis depends only on the energy, $a = -GMm/2E$; the eccentricity also depends on $L$. Move $e$ to highlight each orbit."
   ]
  },
  "scattering": {

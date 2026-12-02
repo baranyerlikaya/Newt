@@ -46,10 +46,20 @@
       c.fill();
     },
     label: function (c, text, x, y, align, color) {
-      c.font = '500 11px "Geist Mono", ui-monospace, monospace';
+      var size = 11, cw = c.canvas.clientWidth || 1e9, tw, lx;
       c.textAlign = align || 'left';
       c.textBaseline = 'middle';
-      var tw = c.measureText(text).width, lx = align === 'right' ? x - tw : align === 'center' ? x - tw / 2 : x;
+      // Shrink (then truncate) text that would run off a narrow canvas.
+      for (;;) {
+        c.font = '500 ' + size + 'px "Geist Mono", ui-monospace, monospace';
+        tw = c.measureText(text).width; lx = align === 'right' ? x - tw : align === 'center' ? x - tw / 2 : x;
+        if ((lx >= 4 && lx + tw <= cw - 4) || size <= 8) break;
+        size -= 0.5;
+      }
+      while (text.length > 4 && lx + tw > cw - 4 && align !== 'right' && align !== 'center') {
+        text = text.slice(0, -2); tw = c.measureText(text + '…').width;
+        if (lx + tw <= cw - 4) { text += '…'; break; }
+      }
       c.fillStyle = 'rgba(255, 255, 255, 0.85)';
       c.fillRect(lx - 4, y - 8, tw + 8, 16);
       c.fillStyle = color || MUTED;
