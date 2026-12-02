@@ -71,6 +71,8 @@ Each topic page has a **Visualization** section. To turn it on, set `data-viz` o
 
 Built in: `projectile`, `pendulum`, `spring`, `circular`, `phasor`, `tangent`. Each gets play/pause, restart, sliders for its parameters and a time readout, and pauses when scrolled off screen.
 
+Each Theory subsection ends with its own small figure. `data-params="k=4,kind=2"` sets start values and `data-hide="kind,m"` removes sliders a view doesn't need, so one simulation can serve several subsections (`kind` picks the view). New simulations live in `assets/viz-math.js`, `viz-orbits.js` and `viz-bodies.js`. To add figures in bulk, write a mapping file in `tools/viz-map/` and run `node tools/add-subsection-viz.mjs tools/viz-map/<file>.json`; `node tools/check-viz.cjs` opens every page and fails on script errors or blank figures.
+
 Add your own in `assets/viz.js` (or a script loaded after it):
 
 ```js

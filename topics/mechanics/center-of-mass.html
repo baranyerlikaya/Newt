@@ -6,14 +6,15 @@
   <script>try{if(self===top&&localStorage.getItem('newt.mode')==='basic'){var d=document.documentElement;d.setAttribute('data-mode','basic');d.style.background='#0b0b0b';d.style.colorScheme='dark'}}catch(e){}</script>
   <title>Centre of Mass · Newt</title>
   <link rel="stylesheet" href="../../lib/katex.min.css">
-  <link rel="stylesheet" href="../../style.css?v=38">
+  <link rel="stylesheet" href="../../style.css?v=40">
   <script defer src="../../lib/katex.min.js"></script>
   <script defer src="../../lib/auto-render.min.js"></script>
-  <script defer src="../../lib/render-math.js?v=38"></script>
-  <script defer src="../../nav.js?v=38"></script>
-  <script defer src="../../assets/glossary.js?v=38"></script>
-  <script defer src="../../app.js?v=38"></script>
-  <script defer src="../../assets/viz.js?v=38"></script>
+  <script defer src="../../lib/render-math.js?v=40"></script>
+  <script defer src="../../nav.js?v=40"></script>
+  <script defer src="../../assets/glossary.js?v=40"></script>
+  <script defer src="../../app.js?v=40"></script>
+  <script defer src="../../assets/viz.js?v=40"></script>
+  <script defer src="../../assets/viz-bodies.js?v=36"></script>
 </head>
 <body class="layout-doc" data-root="../../" data-topic="center-of-mass">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -64,6 +65,11 @@ $$\mathbf R = \frac{1}{M}\sum_{i=1}^{N} m_i\mathbf r_i, \qquad M = \sum_i m_i.$$
 <p>It is a mass-weighted average: particles of larger mass pull $\mathbf R$ toward them. For a continuous body <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a> <span class="srcref-detail">§10.5</span></span>:</p>
 $$\mathbf R = \frac{1}{M}\int\mathbf r\,dm.$$
             </div>
+            <figure class="viz" data-viz="cmass" data-params="kind=0" data-hide="kind,m3x">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">The centre of mass $\mathbf R = \sum m_i\mathbf r_i / M$ is a mass-weighted average: change a mass and the cross moves toward it.</p>
           </section>
 
           <section class="subsection" id="theory-2">
@@ -86,6 +92,11 @@ $$\mathbf R = \frac{1}{M}\int\mathbf r\,dm.$$
 $$\mathbf V_{\text{CM}} = \dot{\mathbf R} = \frac{1}{M}\sum_i m_i\dot{\mathbf r}_i = \frac{\mathbf p_{\text{sys}}}{M}.$$
 <p>So <strong>the total momentum of the system equals its mass times the CM velocity</strong> <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a></span>. If you know only the CM motion, you know the total momentum — everything else is internal.</p>
             </div>
+            <figure class="viz" data-viz="cmass" data-params="kind=1" data-hide="kind,m3">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">The CM moves at the constant velocity $\mathbf V = \mathbf P/M$ even though each body moves differently.</p>
           </section>
 
           <section class="subsection" id="theory-4">
@@ -95,6 +106,11 @@ $$\mathbf V_{\text{CM}} = \dot{\mathbf R} = \frac{1}{M}\sum_i m_i\dot{\mathbf r}
 $$K = \tfrac12 M V_{\text{CM}}^2 + K',$$
 <p>where $K' = \sum_i \tfrac12 m_i v_i'^2$ is the kinetic energy measured in the CM frame. Bulk motion plus internal motion — never mixed.</p>
             </div>
+            <figure class="viz" data-viz="cmass" data-params="kind=2" data-hide="kind,m3">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">The kinetic energy splits into $\tfrac12 MV^2$ (motion of the CM) plus the internal part measured relative to it.</p>
           </section>
 
           <section class="subsection" id="theory-5">

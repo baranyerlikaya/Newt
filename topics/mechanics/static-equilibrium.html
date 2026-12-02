@@ -6,14 +6,15 @@
   <script>try{if(self===top&&localStorage.getItem('newt.mode')==='basic'){var d=document.documentElement;d.setAttribute('data-mode','basic');d.style.background='#0b0b0b';d.style.colorScheme='dark'}}catch(e){}</script>
   <title>Static Equilibrium · Newt</title>
   <link rel="stylesheet" href="../../lib/katex.min.css">
-  <link rel="stylesheet" href="../../style.css?v=38">
+  <link rel="stylesheet" href="../../style.css?v=40">
   <script defer src="../../lib/katex.min.js"></script>
   <script defer src="../../lib/auto-render.min.js"></script>
-  <script defer src="../../lib/render-math.js?v=38"></script>
-  <script defer src="../../nav.js?v=38"></script>
-  <script defer src="../../assets/glossary.js?v=38"></script>
-  <script defer src="../../app.js?v=38"></script>
-  <script defer src="../../assets/viz.js?v=38"></script>
+  <script defer src="../../lib/render-math.js?v=40"></script>
+  <script defer src="../../nav.js?v=40"></script>
+  <script defer src="../../assets/glossary.js?v=40"></script>
+  <script defer src="../../app.js?v=40"></script>
+  <script defer src="../../assets/viz.js?v=40"></script>
+  <script defer src="../../assets/viz-bodies.js?v=36"></script>
 </head>
 <body class="layout-doc" data-root="../../" data-topic="static-equilibrium">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -68,6 +69,11 @@ $$F_L\,d_L = F_R\,d_R.$$
 $$\sum_i\mathbf F_i = 0, \qquad \sum_i\boldsymbol\tau_i = 0.$$
 <p>The first says the body as a whole doesn't accelerate linearly; the second says it doesn't spin up. Both are vector equations — three components each in 3D, two + one in 2D.</p>
             </div>
+            <figure class="viz" data-viz="statics" data-params="kind=0" data-hide="kind,px,m1,d1,m2,vtx">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Two conditions: $\sum\mathbf F = 0$ and $\sum\boldsymbol\tau = 0$. Move the load and watch both support forces adjust.</p>
           </section>
 
           <section class="subsection" id="theory-2">
@@ -79,6 +85,11 @@ $$\sum_i\mathbf F_i = 0, \qquad \sum_i\boldsymbol\tau_i = 0.$$
 <li>Seesaw: take the pivot at the fulcrum, and its reaction drops out.</li>
 </ul>
             </div>
+            <figure class="viz" data-viz="statics" data-params="kind=1" data-hide="kind,m1,d1,m2,vtx">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Choice of pivot: the torques sum to zero about any point, so pick the one that removes unknown forces.</p>
           </section>
 
           <section class="subsection" id="theory-3">
@@ -89,6 +100,11 @@ $$F_L\,d_L = F_R\,d_R,$$
 <p>where $F$'s are perpendicular forces applied on each side and $d$'s are the moment arms from the pivot. This is Archimedes' lever law — apply a small force at a long moment arm to balance a large force at a short one.</p>
 <p>In general ("generalized lever law") <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a> <span class="srcref-detail">§18.3</span></span>, the torque is the force times the <em>perpendicular</em> distance, or equivalently the perpendicular component of the force times the distance.</p>
             </div>
+            <figure class="viz" data-viz="statics" data-params="kind=2" data-hide="kind,W,x,px,vtx">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Lever law: the beam balances when $m_1 d_1 = m_2 d_2$. Heavier on one side means a shorter arm.</p>
           </section>
 
           <section class="subsection" id="theory-4">
@@ -97,6 +113,11 @@ $$F_L\,d_L = F_R\,d_R,$$
 <p>In uniform gravity, each part of a body has weight $m_i g$ downward, so the total gravitational force on the body is $Mg$ acting <em>as if</em> applied at the centre of mass — called the <strong>centre of gravity</strong> (CG) <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 2">2</a> <span class="srcref-detail">§17.4.2</span></span>. For non-uniform gravity, CM and CG differ slightly.</p>
 <p>Consequence: for a body on a flat surface, it topples when the vertical line through its CG falls outside its base of support. Leaning towers, Jenga blocks, and pensioners carrying heavy bags all obey this <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 2">2</a> <span class="srcref-detail">§17.4.2</span></span>.</p>
             </div>
+            <figure class="viz" data-viz="statics" data-params="kind=3" data-hide="kind,W,x,px,m1,d1,m2">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Centre of gravity: a hung body settles with its centre of gravity directly below the pivot.</p>
           </section>
 
           <section class="subsection" id="theory-5">

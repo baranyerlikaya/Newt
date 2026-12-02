@@ -6,14 +6,15 @@
   <script>try{if(self===top&&localStorage.getItem('newt.mode')==='basic'){var d=document.documentElement;d.setAttribute('data-mode','basic');d.style.background='#0b0b0b';d.style.colorScheme='dark'}}catch(e){}</script>
   <title>Moment of Inertia: Shapes and the Parallel-Axis Theorem · Newt</title>
   <link rel="stylesheet" href="../../lib/katex.min.css">
-  <link rel="stylesheet" href="../../style.css?v=38">
+  <link rel="stylesheet" href="../../style.css?v=40">
   <script defer src="../../lib/katex.min.js"></script>
   <script defer src="../../lib/auto-render.min.js"></script>
-  <script defer src="../../lib/render-math.js?v=38"></script>
-  <script defer src="../../nav.js?v=38"></script>
-  <script defer src="../../assets/glossary.js?v=38"></script>
-  <script defer src="../../app.js?v=38"></script>
-  <script defer src="../../assets/viz.js?v=38"></script>
+  <script defer src="../../lib/render-math.js?v=40"></script>
+  <script defer src="../../nav.js?v=40"></script>
+  <script defer src="../../assets/glossary.js?v=40"></script>
+  <script defer src="../../app.js?v=40"></script>
+  <script defer src="../../assets/viz.js?v=40"></script>
+  <script defer src="../../assets/viz-bodies.js?v=36"></script>
 </head>
 <body class="layout-doc" data-root="../../" data-topic="parallel-axis">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -71,6 +72,11 @@ $$I = I_{\text{CM}} + Md^2.$$
 $$I = \int r_\perp^2\,dm,$$
 <p>where $r_\perp$ is the perpendicular distance from the axis to the mass element $dm$. For a body of uniform density $\rho$: $dm = \rho\,dV$ and $I = \rho\int r_\perp^2\,dV$.</p>
             </div>
+            <figure class="viz" data-viz="inertia" data-params="kind=0" data-hide="kind,d">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">The moment of inertia $\int x^2\,dm$ as a sum over slices of a rod: more slices give the exact $ML^2/12$.</p>
           </section>
 
           <section class="subsection" id="theory-2">
@@ -88,6 +94,11 @@ $$I = \int r_\perp^2\,dm,$$
 </ul>
 <p>Hollow shapes have more mass far from the axis, so they have bigger $I$ than solid ones of the same mass and radius — and roll down ramps slower.</p>
             </div>
+            <figure class="viz" data-viz="inertia" data-params="kind=1" data-hide="kind,n,d">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Standard shapes: $I = kmR^2$ with $k$ depending on how far the mass sits from the axis.</p>
           </section>
 
           <section class="subsection" id="theory-3">
@@ -98,6 +109,11 @@ $$\boxed{I = I_{\text{CM}} + Md^2.}$$
 <p>Shift the axis out by $d$ and add $Md^2$. Equivalent: the CM axis always gives the <em>smallest</em> moment of inertia among all parallel axes <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a></span>.</p>
 <p>Example: thin rod, axis through an end: $I = \tfrac{1}{12}ML^2 + M(L/2)^2 = \tfrac{1}{12}ML^2 + \tfrac14 ML^2 = \tfrac13 ML^2$. Matches the direct result above ✓.</p>
             </div>
+            <figure class="viz" data-viz="inertia" data-params="kind=2" data-hide="kind,n">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Parallel-axis theorem: $I = I_\text{cm} + Md^2$. The centre of mass axis gives the smallest value.</p>
           </section>
 
           <section class="subsection" id="theory-4">

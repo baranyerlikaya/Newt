@@ -1,0 +1,265 @@
+{
+ "_script": "viz-bodies",
+ "center-of-mass": {
+  "theory-1": [
+   "cmass",
+   "kind=0",
+   "kind,m3x",
+   "The centre of mass $\\mathbf R = \\sum m_i\\mathbf r_i / M$ is a mass-weighted average: change a mass and the cross moves toward it."
+  ],
+  "theory-3": [
+   "cmass",
+   "kind=1",
+   "kind,m3",
+   "The CM moves at the constant velocity $\\mathbf V = \\mathbf P/M$ even though each body moves differently."
+  ],
+  "theory-4": [
+   "cmass",
+   "kind=2",
+   "kind,m3",
+   "The kinetic energy splits into $\\tfrac12 MV^2$ (motion of the CM) plus the internal part measured relative to it."
+  ]
+ },
+ "cm-motion": {
+  "theory-1": [
+   "cmmotion",
+   "kind=0",
+   "kind",
+   "The CM obeys $M\\ddot{\\mathbf R} = \\mathbf F_\\text{ext}$: with gravity as the only external force it follows a parabola, whatever the pair does internally."
+  ],
+  "theory-2": [
+   "cmmotion",
+   "kind=1",
+   "kind",
+   "With no external force the CM moves in a straight line at constant velocity while the bodies spin and oscillate."
+  ],
+  "theory-3": [
+   "cmmotion",
+   "kind=2",
+   "kind",
+   "Projectile reinterpreted: after an explosion the fragments scatter but their centre of mass keeps the original parabola."
+  ],
+  "theory-4": [
+   "cmass",
+   "kind=2",
+   "kind,m3",
+   "$K = \\tfrac12 MV_\\text{cm}^2 + K_\\text{internal}$: change the masses and watch how the energy divides."
+  ]
+ },
+ "variable-mass": {
+  "theory-1": [
+   "rocket",
+   "kind=3",
+   "kind,mr,tb,n",
+   "As fuel burns away the rocket gets lighter and speeds up. Apply $\\mathbf F = d\\mathbf p/dt$ to the whole system, not just the rocket."
+  ],
+  "theory-3": [
+   "rocket",
+   "kind=0",
+   "kind,tb,n",
+   "Tsiolkovsky's equation $\\Delta v = v_e\\ln(m_0/m_f)$: the speed gain grows only logarithmically with the mass ratio."
+  ],
+  "theory-4": [
+   "rocket",
+   "kind=1",
+   "kind,n",
+   "Gravity takes away $g\\,t_\\text{burn}$ from the ideal $\\Delta v$, so a slow burn wastes more."
+  ],
+  "theory-5": [
+   "rocket",
+   "kind=2",
+   "kind,tb",
+   "Staging: each stage restarts with the same mass ratio after dropping its empty tanks, so the contributions add."
+  ]
+ },
+ "collision-theory": {
+  "theory-1": [
+   "collide",
+   "kind=0,e=0.5",
+   "kind,m1,v2",
+   "The coefficient of restitution $e$ sets the type: $e = 1$ elastic, $0 < e < 1$ inelastic, $e = 0$ perfectly inelastic. Momentum is conserved in every case."
+  ],
+  "theory-2": [
+   "collide",
+   "kind=0,e=1",
+   "kind,e",
+   "Elastic 1D collision: both momentum and kinetic energy are conserved. Change masses and speeds to check."
+  ],
+  "theory-3": [
+   "collide",
+   "kind=0,e=1,m1=1,v2=0",
+   "kind,e,m1,v1,v2",
+   "Special cases: with equal masses the bodies swap velocities; if $m_2 \\gg m_1$ the light body bounces back."
+  ],
+  "theory-4": [
+   "collide",
+   "kind=0,e=0",
+   "kind,e,v2",
+   "Perfectly inelastic: the bodies stick together and move at the common velocity $V_\\text{cm}$; the lost kinetic energy shows in the readout."
+  ],
+  "theory-5": [
+   "collide",
+   "kind=1,e=1",
+   "kind,e,v2",
+   "In the CM frame the total momentum is zero, so an elastic collision just reverses both velocities."
+  ]
+ },
+ "accelerating-frames": {
+  "theory-2": [
+   "accfb",
+   "kind=0,A=2",
+   "kind",
+   "Hanging pendulum in an accelerating car: in the car's frame the bob feels $m\\mathbf g - m\\mathbf a_\\text{frame}$, so it tilts back."
+  ],
+  "theory-3": [
+   "accfb",
+   "kind=0,A=6",
+   "kind",
+   "The tilt gives the acceleration for free: $\\tan\\theta = a/g$. Larger acceleration, larger tilt."
+  ],
+  "theory-4": [
+   "accfb",
+   "kind=1",
+   "kind,A",
+   "Equivalence principle: a uniform acceleration is locally indistinguishable from a uniform gravitational field."
+  ]
+ },
+ "rotating-frames": {
+  "theory-1": [
+   "rotf",
+   "kind=0",
+   "kind",
+   "A vector fixed in the inertial frame changes its components in the rotating axes, at the rate $\\boldsymbol\\Omega\\times\\mathbf A$."
+  ],
+  "theory-3": [
+   "rotf",
+   "kind=1",
+   "kind",
+   "Centrifugal force: in the rotating frame a mass on a string is at rest, so the tension must be balanced by an outward force $m\\Omega^2 r$."
+  ],
+  "theory-4": [
+   "rotf",
+   "kind=2",
+   "kind",
+   "Coriolis force: a free puck goes straight in the inertial frame, but traces a curve in the rotating frame."
+  ]
+ },
+ "coriolis": {
+  "theory-1": [
+   "earthcor",
+   "kind=0",
+   "kind,hh",
+   "On Earth only the component of $\\boldsymbol\\Omega$ along the local vertical, $\\Omega\\sin\\varphi$, deflects horizontal motion."
+  ],
+  "theory-2": [
+   "earthcor",
+   "kind=1",
+   "kind,hh",
+   "The Coriolis parameter $f = 2\\Omega\\sin\\varphi$ grows toward the poles; moving air turns right in the north and left in the south."
+  ],
+  "theory-3": [
+   "earthcor",
+   "kind=2",
+   "kind",
+   "A body dropped from a height lands slightly east of the plumb line; the deflection grows as $h^{3/2}$."
+  ],
+  "theory-4": [
+   "earthcor",
+   "kind=3",
+   "kind,hh",
+   "Foucault's pendulum: the swing plane turns at $\\Omega\\sin\\varphi$ relative to the floor. Move the latitude slider."
+  ]
+ },
+ "rigid-kinematics": {
+  "theory-2": [
+   "rigid",
+   "kind=0",
+   "kind,al,w0",
+   "Chasles' theorem: a rigid motion is a translation of the CM plus a rotation about it. Faint rods show earlier positions."
+  ],
+  "theory-3": [
+   "rigid",
+   "kind=1",
+   "kind,v,al,w0",
+   "Fixed-axis rotation: all points share one $\\omega$, but their speeds $v = \\omega r$ grow with the distance from the axis."
+  ],
+  "theory-5": [
+   "rigid",
+   "kind=2",
+   "kind,v,w",
+   "Rotation with constant angular acceleration: $\\theta(t)$ and $\\omega(t)$ follow the same formulas as $x(t)$ and $v(t)$."
+  ]
+ },
+ "parallel-axis": {
+  "theory-1": [
+   "inertia",
+   "kind=0",
+   "kind,d",
+   "The moment of inertia $\\int x^2\\,dm$ as a sum over slices of a rod: more slices give the exact $ML^2/12$."
+  ],
+  "theory-2": [
+   "inertia",
+   "kind=1",
+   "kind,n,d",
+   "Standard shapes: $I = kmR^2$ with $k$ depending on how far the mass sits from the axis."
+  ],
+  "theory-3": [
+   "inertia",
+   "kind=2",
+   "kind,n",
+   "Parallel-axis theorem: $I = I_\\text{cm} + Md^2$. The centre of mass axis gives the smallest value."
+  ]
+ },
+ "rolling": {
+  "theory-2": [
+   "rollke",
+   "kind=0",
+   "kind,th,mu",
+   "A rolling body has both translational and rotational kinetic energy; the factor $k = I/mR^2$ sets the split."
+  ],
+  "theory-3": [
+   "rollke",
+   "kind=1",
+   "kind,k,mu",
+   "A race down the same ramp: the more of the energy goes into rotation, the slower the body travels down."
+  ],
+  "theory-4": [
+   "rollke",
+   "kind=2",
+   "kind",
+   "Rolling needs static friction. If the required $f/N$ exceeds $\\mu_s$ the body slips instead of rolling."
+  ],
+  "theory-5": [
+   "rollke",
+   "kind=3",
+   "kind,th,mu",
+   "On a slope $a = g\\sin\\theta/(1 + I/mR^2)$: the acceleration depends only on the shape factor, not the mass."
+  ]
+ },
+ "static-equilibrium": {
+  "theory-1": [
+   "statics",
+   "kind=0",
+   "kind,px,m1,d1,m2,vtx",
+   "Two conditions: $\\sum\\mathbf F = 0$ and $\\sum\\boldsymbol\\tau = 0$. Move the load and watch both support forces adjust."
+  ],
+  "theory-2": [
+   "statics",
+   "kind=1",
+   "kind,m1,d1,m2,vtx",
+   "Choice of pivot: the torques sum to zero about any point, so pick the one that removes unknown forces."
+  ],
+  "theory-3": [
+   "statics",
+   "kind=2",
+   "kind,W,x,px,vtx",
+   "Lever law: the beam balances when $m_1 d_1 = m_2 d_2$. Heavier on one side means a shorter arm."
+  ],
+  "theory-4": [
+   "statics",
+   "kind=3",
+   "kind,W,x,px,m1,d1,m2",
+   "Centre of gravity: a hung body settles with its centre of gravity directly below the pivot."
+  ]
+ }
+}

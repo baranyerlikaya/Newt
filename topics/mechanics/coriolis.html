@@ -6,14 +6,15 @@
   <script>try{if(self===top&&localStorage.getItem('newt.mode')==='basic'){var d=document.documentElement;d.setAttribute('data-mode','basic');d.style.background='#0b0b0b';d.style.colorScheme='dark'}}catch(e){}</script>
   <title>Coriolis Force and Motion on Earth · Newt</title>
   <link rel="stylesheet" href="../../lib/katex.min.css">
-  <link rel="stylesheet" href="../../style.css?v=38">
+  <link rel="stylesheet" href="../../style.css?v=40">
   <script defer src="../../lib/katex.min.js"></script>
   <script defer src="../../lib/auto-render.min.js"></script>
-  <script defer src="../../lib/render-math.js?v=38"></script>
-  <script defer src="../../nav.js?v=38"></script>
-  <script defer src="../../assets/glossary.js?v=38"></script>
-  <script defer src="../../app.js?v=38"></script>
-  <script defer src="../../assets/viz.js?v=38"></script>
+  <script defer src="../../lib/render-math.js?v=40"></script>
+  <script defer src="../../nav.js?v=40"></script>
+  <script defer src="../../assets/glossary.js?v=40"></script>
+  <script defer src="../../app.js?v=40"></script>
+  <script defer src="../../assets/viz.js?v=40"></script>
+  <script defer src="../../assets/viz-bodies.js?v=36"></script>
 </head>
 <body class="layout-doc" data-root="../../" data-topic="coriolis">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -68,6 +69,11 @@
 $$\mathbf F_{\text{Cor, horizontal}} = -2m\,\Omega\sin\lambda\,(\hat z\times\mathbf v'_{\text{horiz}}).$$
 <p>This deflects the velocity to the <strong>right</strong> in the Northern Hemisphere ($\lambda &gt; 0$) and to the <strong>left</strong> in the Southern ($\lambda &lt; 0$). At the equator ($\lambda = 0$), there is no horizontal Coriolis deflection <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a></span>.</p>
             </div>
+            <figure class="viz" data-viz="earthcor" data-params="kind=0" data-hide="kind,hh">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">On Earth only the component of $\boldsymbol\Omega$ along the local vertical, $\Omega\sin\varphi$, deflects horizontal motion.</p>
           </section>
 
           <section class="subsection" id="theory-2">
@@ -76,6 +82,11 @@ $$\mathbf F_{\text{Cor, horizontal}} = -2m\,\Omega\sin\lambda\,(\hat z\times\mat
 <p>Air flowing from the tropics toward the equator is deflected to the right (Northern) and left (Southern), creating the westward <strong>trade winds</strong> <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a> <span class="srcref-detail">§31.5.3</span></span>.</p>
 <p>In a <strong>hurricane</strong>, air rushes inward toward a low-pressure centre. Coriolis bends this inflow — in the Northern Hemisphere it swirls counterclockwise (looking down), in the Southern Hemisphere clockwise <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a> <span class="srcref-detail">Examples 7–8</span></span>. The rotation direction is a direct Coriolis signature.</p>
             </div>
+            <figure class="viz" data-viz="earthcor" data-params="kind=1" data-hide="kind,hh">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">The Coriolis parameter $f = 2\Omega\sin\varphi$ grows toward the poles; moving air turns right in the north and left in the south.</p>
           </section>
 
           <section class="subsection" id="theory-3">
@@ -84,6 +95,11 @@ $$\mathbf F_{\text{Cor, horizontal}} = -2m\,\Omega\sin\lambda\,(\hat z\times\mat
 <p>A body dropped from height $h$ at the equator lands slightly to the <strong>east</strong> of the plumb line: in the (inertial) frame of the stars, the top of the tower moves east faster than the ground beneath it, so the released body carries that extra eastward speed.</p>
 <p>Horizontally, for a long-range projectile in the Northern Hemisphere, Coriolis bends it to the right. Artillery tables for long-range guns include this correction <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a> <span class="srcref-detail">§31.5.3</span></span>.</p>
             </div>
+            <figure class="viz" data-viz="earthcor" data-params="kind=2" data-hide="kind">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">A body dropped from a height lands slightly east of the plumb line; the deflection grows as $h^{3/2}$.</p>
           </section>
 
           <section class="subsection" id="theory-4">
@@ -94,6 +110,11 @@ $$T_{\text{Foucault}} = \frac{T_{\text{day}}}{\sin\lambda}.$$
 <p>At the North Pole ($\lambda = 90°$): one turn per sidereal day. At $45°$ latitude: one turn per ~34 hours. At the equator: never — the horizontal Coriolis force vanishes <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a> <span class="srcref-detail">§31.5.3</span></span>.</p>
 <p>In the inertial frame the pendulum's plane doesn't rotate at all; it's Earth that rotates under it. Foucault's 1851 demonstration in the Pantheon was the first direct laboratory evidence of Earth's rotation <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a></span>.</p>
             </div>
+            <figure class="viz" data-viz="earthcor" data-params="kind=3" data-hide="kind,hh">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Foucault's pendulum: the swing plane turns at $\Omega\sin\varphi$ relative to the floor. Move the latitude slider.</p>
           </section>
 
           <section class="subsection" id="theory-5">

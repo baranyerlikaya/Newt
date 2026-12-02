@@ -6,14 +6,15 @@
   <script>try{if(self===top&&localStorage.getItem('newt.mode')==='basic'){var d=document.documentElement;d.setAttribute('data-mode','basic');d.style.background='#0b0b0b';d.style.colorScheme='dark'}}catch(e){}</script>
   <title>Linearly Accelerating Frames · Newt</title>
   <link rel="stylesheet" href="../../lib/katex.min.css">
-  <link rel="stylesheet" href="../../style.css?v=38">
+  <link rel="stylesheet" href="../../style.css?v=40">
   <script defer src="../../lib/katex.min.js"></script>
   <script defer src="../../lib/auto-render.min.js"></script>
-  <script defer src="../../lib/render-math.js?v=38"></script>
-  <script defer src="../../nav.js?v=38"></script>
-  <script defer src="../../assets/glossary.js?v=38"></script>
-  <script defer src="../../app.js?v=38"></script>
-  <script defer src="../../assets/viz.js?v=38"></script>
+  <script defer src="../../lib/render-math.js?v=40"></script>
+  <script defer src="../../nav.js?v=40"></script>
+  <script defer src="../../assets/glossary.js?v=40"></script>
+  <script defer src="../../app.js?v=40"></script>
+  <script defer src="../../assets/viz.js?v=40"></script>
+  <script defer src="../../assets/viz-bodies.js?v=36"></script>
 </head>
 <body class="layout-doc" data-root="../../" data-topic="accelerating-frames">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -83,6 +84,11 @@ $$\mathbf F_{\text{fic}} = -m\mathbf A.$$
 $$\boxed{\mathbf F_{\text{physical}} + \mathbf F_{\text{fic}} = m\mathbf a'.}$$
 <p>Same form as Newton's law, with an extra "pseudo-force" that points opposite to the frame's acceleration. Everything else carries through.</p>
             </div>
+            <figure class="viz" data-viz="accfb" data-params="kind=0,A=2" data-hide="kind">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Hanging pendulum in an accelerating car: in the car's frame the bob feels $m\mathbf g - m\mathbf a_\text{frame}$, so it tilts back.</p>
           </section>
 
           <section class="subsection" id="theory-3">
@@ -91,6 +97,11 @@ $$\boxed{\mathbf F_{\text{physical}} + \mathbf F_{\text{fic}} = m\mathbf a'.}$$
 <p>Working in the accelerating frame is often easier because objects attached to the frame are at rest there. Pendulum in a car, water in a bucket — they look simple in the frame moving with the car.</p>
 <p>The fictitious force has no reaction partner. You can't find the body "exerting" it. That's the dead giveaway that you are in a non-inertial frame <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a></span>.</p>
             </div>
+            <figure class="viz" data-viz="accfb" data-params="kind=0,A=6" data-hide="kind">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">The tilt gives the acceleration for free: $\tan\theta = a/g$. Larger acceleration, larger tilt.</p>
           </section>
 
           <section class="subsection" id="theory-4">
@@ -99,6 +110,11 @@ $$\boxed{\mathbf F_{\text{physical}} + \mathbf F_{\text{fic}} = m\mathbf a'.}$$
 <p>The fictitious force is uniform, proportional to mass — <em>exactly like gravity</em>. An observer inside a sealed accelerating box can't tell whether the extra force is gravity or the box accelerating in the opposite direction. This is Einstein's <strong>equivalence principle</strong>, the starting point for general relativity <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a> <span class="srcref-detail">§31.2, Concept Question 1</span></span>.</p>
 <p>Example: in free fall (box accelerating at $g$ downward), the fictitious force cancels gravity exactly. You feel weightless. Same for astronauts in orbit.</p>
             </div>
+            <figure class="viz" data-viz="accfb" data-params="kind=1" data-hide="kind,A">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Equivalence principle: a uniform acceleration is locally indistinguishable from a uniform gravitational field.</p>
           </section>
 
           <aside class="callout callout-note" role="note">

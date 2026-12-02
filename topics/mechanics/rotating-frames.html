@@ -6,14 +6,15 @@
   <script>try{if(self===top&&localStorage.getItem('newt.mode')==='basic'){var d=document.documentElement;d.setAttribute('data-mode','basic');d.style.background='#0b0b0b';d.style.colorScheme='dark'}}catch(e){}</script>
   <title>Rotating Frames and Centrifugal Force · Newt</title>
   <link rel="stylesheet" href="../../lib/katex.min.css">
-  <link rel="stylesheet" href="../../style.css?v=38">
+  <link rel="stylesheet" href="../../style.css?v=40">
   <script defer src="../../lib/katex.min.js"></script>
   <script defer src="../../lib/auto-render.min.js"></script>
-  <script defer src="../../lib/render-math.js?v=38"></script>
-  <script defer src="../../nav.js?v=38"></script>
-  <script defer src="../../assets/glossary.js?v=38"></script>
-  <script defer src="../../app.js?v=38"></script>
-  <script defer src="../../assets/viz.js?v=38"></script>
+  <script defer src="../../lib/render-math.js?v=40"></script>
+  <script defer src="../../nav.js?v=40"></script>
+  <script defer src="../../assets/glossary.js?v=40"></script>
+  <script defer src="../../app.js?v=40"></script>
+  <script defer src="../../assets/viz.js?v=40"></script>
+  <script defer src="../../assets/viz-bodies.js?v=36"></script>
 </head>
 <body class="layout-doc" data-root="../../" data-topic="rotating-frames">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,6 +68,11 @@ $$\left(\frac{d\mathbf Q}{dt}\right)_{\text{inertial}} = \left(\frac{d\mathbf Q}
 $$\mathbf a_{\text{inertial}} = \mathbf a' + 2\boldsymbol\Omega\times\mathbf v' + \boldsymbol\Omega\times(\boldsymbol\Omega\times\mathbf r),$$
 <p>where $\mathbf v'$ and $\mathbf a'$ are velocity and acceleration measured in the rotating frame.</p>
             </div>
+            <figure class="viz" data-viz="rotf" data-params="kind=0" data-hide="kind">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">A vector fixed in the inertial frame changes its components in the rotating axes, at the rate $\boldsymbol\Omega\times\mathbf A$.</p>
           </section>
 
           <section class="subsection" id="theory-2">
@@ -88,6 +94,11 @@ $$\mathbf F_{\text{cf}} = +m\Omega^2\,\mathbf r_\perp.$$
 <p>Points <strong>outward</strong>, perpendicular to the rotation axis, and grows linearly with distance. It doesn't depend on the body's motion in the rotating frame.</p>
 <p>In a merry-go-round, this is the "throwing outward" you feel — really just your inertia wanting to go straight while the floor turns under you <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a></span>.</p>
             </div>
+            <figure class="viz" data-viz="rotf" data-params="kind=1" data-hide="kind">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Centrifugal force: in the rotating frame a mass on a string is at rest, so the tension must be balanced by an outward force $m\Omega^2 r$.</p>
           </section>
 
           <section class="subsection" id="theory-4">
@@ -96,6 +107,11 @@ $$\mathbf F_{\text{cf}} = +m\Omega^2\,\mathbf r_\perp.$$
 <p>$\mathbf F_{\text{Cor}} = -2m\boldsymbol\Omega\times\mathbf v'$ acts only on bodies that are <em>moving</em> in the rotating frame. It is perpendicular to $\mathbf v'$ (like a magnetic force), so it doesn't change the speed, only the direction <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a> <span class="srcref-detail">§31.5.3</span></span>.</p>
 <p>In the Northern Hemisphere ($\boldsymbol\Omega$ pointing out of the ground), it deflects a moving body to the <em>right</em>. In the Southern Hemisphere, to the <em>left</em>. We will see consequences in Topic 10.3 (Motion on Earth).</p>
             </div>
+            <figure class="viz" data-viz="rotf" data-params="kind=2" data-hide="kind">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Coriolis force: a free puck goes straight in the inertial frame, but traces a curve in the rotating frame.</p>
           </section>
 
           <section class="subsection" id="theory-5">

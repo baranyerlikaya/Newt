@@ -6,14 +6,15 @@
   <script>try{if(self===top&&localStorage.getItem('newt.mode')==='basic'){var d=document.documentElement;d.setAttribute('data-mode','basic');d.style.background='#0b0b0b';d.style.colorScheme='dark'}}catch(e){}</script>
   <title>Rolling Without Slipping · Newt</title>
   <link rel="stylesheet" href="../../lib/katex.min.css">
-  <link rel="stylesheet" href="../../style.css?v=38">
+  <link rel="stylesheet" href="../../style.css?v=40">
   <script defer src="../../lib/katex.min.js"></script>
   <script defer src="../../lib/auto-render.min.js"></script>
-  <script defer src="../../lib/render-math.js?v=38"></script>
-  <script defer src="../../nav.js?v=38"></script>
-  <script defer src="../../assets/glossary.js?v=38"></script>
-  <script defer src="../../app.js?v=38"></script>
-  <script defer src="../../assets/viz.js?v=38"></script>
+  <script defer src="../../lib/render-math.js?v=40"></script>
+  <script defer src="../../nav.js?v=40"></script>
+  <script defer src="../../assets/glossary.js?v=40"></script>
+  <script defer src="../../app.js?v=40"></script>
+  <script defer src="../../assets/viz.js?v=40"></script>
+  <script defer src="../../assets/viz-bodies.js?v=36"></script>
 </head>
 <body class="layout-doc" data-root="../../" data-topic="rolling">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -86,6 +87,11 @@ $$K = \tfrac12 MV^2 + \tfrac12 I_{\text{CM}}\omega^2.$$
 $$K = \tfrac12 MV^2\left(1 + \frac{I_{\text{CM}}}{MR^2}\right).$$
 <p>Each shape has its own $I_{\text{CM}}/MR^2$: $1/2$ for a disc, $1$ for a hoop, $2/5$ for a solid sphere, $2/3$ for a hollow sphere.</p>
             </div>
+            <figure class="viz" data-viz="rollke" data-params="kind=0" data-hide="kind,th,mu">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">A rolling body has both translational and rotational kinetic energy; the factor $k = I/mR^2$ sets the split.</p>
           </section>
 
           <section class="subsection" id="theory-3">
@@ -97,6 +103,11 @@ $$Mgh = \tfrac12 MV^2\left(1 + \frac{I_{\text{CM}}}{MR^2}\right).$$
 $$V = \sqrt{\frac{2gh}{1 + I_{\text{CM}}/(MR^2)}}.$$
 <p>The smaller $I_{\text{CM}}/(MR^2)$, the <strong>faster</strong> the body rolls — more energy goes into translation, less into rotation. So <strong>solid sphere &gt; solid disc &gt; hollow sphere &gt; thin hoop</strong> — in that order of winning the race down the ramp. Mass and radius don't matter (they cancel).</p>
             </div>
+            <figure class="viz" data-viz="rollke" data-params="kind=1" data-hide="kind,k,mu">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">A race down the same ramp: the more of the energy goes into rotation, the slower the body travels down.</p>
           </section>
 
           <section class="subsection" id="theory-4">
@@ -105,6 +116,11 @@ $$V = \sqrt{\frac{2gh}{1 + I_{\text{CM}}/(MR^2)}}.$$
 <p>Rolling without slipping needs a <em>static friction force</em> at the contact, which can be any value up to $\mu_s N$. This friction does <strong>no work</strong> (the contact point doesn't move), so it conserves mechanical energy even while it provides the torque that spins the wheel up <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a> <span class="srcref-detail">§20.2.1</span></span>.</p>
 <p>If the surface is too slippery, the body starts slipping: then kinetic friction applies and energy is lost to heat (that's why you lose energy skidding).</p>
             </div>
+            <figure class="viz" data-viz="rollke" data-params="kind=2" data-hide="kind">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Rolling needs static friction. If the required $f/N$ exceeds $\mu_s$ the body slips instead of rolling.</p>
           </section>
 
           <section class="subsection" id="theory-5">
@@ -114,6 +130,11 @@ $$V = \sqrt{\frac{2gh}{1 + I_{\text{CM}}/(MR^2)}}.$$
 $$A = \frac{g\sin\theta}{1 + I_{\text{CM}}/(MR^2)}.$$
 <p>Constant, so the body speeds up uniformly. Independent of $M$ and $R$, depends only on the shape (through the ratio $I_{\text{CM}}/(MR^2)$).</p>
             </div>
+            <figure class="viz" data-viz="rollke" data-params="kind=3" data-hide="kind,th,mu">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">On a slope $a = g\sin\theta/(1 + I/mR^2)$: the acceleration depends only on the shape factor, not the mass.</p>
           </section>
 
           <aside class="callout callout-note" role="note">

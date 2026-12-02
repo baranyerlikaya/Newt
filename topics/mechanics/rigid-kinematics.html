@@ -6,14 +6,15 @@
   <script>try{if(self===top&&localStorage.getItem('newt.mode')==='basic'){var d=document.documentElement;d.setAttribute('data-mode','basic');d.style.background='#0b0b0b';d.style.colorScheme='dark'}}catch(e){}</script>
   <title>Rigid Body Kinematics · Newt</title>
   <link rel="stylesheet" href="../../lib/katex.min.css">
-  <link rel="stylesheet" href="../../style.css?v=38">
+  <link rel="stylesheet" href="../../style.css?v=40">
   <script defer src="../../lib/katex.min.js"></script>
   <script defer src="../../lib/auto-render.min.js"></script>
-  <script defer src="../../lib/render-math.js?v=38"></script>
-  <script defer src="../../nav.js?v=38"></script>
-  <script defer src="../../assets/glossary.js?v=38"></script>
-  <script defer src="../../app.js?v=38"></script>
-  <script defer src="../../assets/viz.js?v=38"></script>
+  <script defer src="../../lib/render-math.js?v=40"></script>
+  <script defer src="../../nav.js?v=40"></script>
+  <script defer src="../../assets/glossary.js?v=40"></script>
+  <script defer src="../../app.js?v=40"></script>
+  <script defer src="../../assets/viz.js?v=40"></script>
+  <script defer src="../../assets/viz-bodies.js?v=36"></script>
 </head>
 <body class="layout-doc" data-root="../../" data-topic="rigid-kinematics">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -80,6 +81,11 @@ $$\mathbf v = \mathbf V_{\text{CM}} + \boldsymbol\omega\times\mathbf r'.$$
 $$\mathbf v_i = \mathbf V_{\text{CM}} + \boldsymbol\omega\times\mathbf r_i',$$
 <p>where $\mathbf r_i'$ is the particle's position relative to the CM and $\boldsymbol\omega$ is the (instantaneous) angular velocity, the same for every particle of the body.</p>
             </div>
+            <figure class="viz" data-viz="rigid" data-params="kind=0" data-hide="kind,al,w0">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Chasles' theorem: a rigid motion is a translation of the CM plus a rotation about it. Faint rods show earlier positions.</p>
           </section>
 
           <section class="subsection" id="theory-3">
@@ -93,6 +99,11 @@ $$\mathbf v_i = \mathbf V_{\text{CM}} + \boldsymbol\omega\times\mathbf r_i',$$
 <li>Centripetal acceleration $a_c = r_\perp\omega^2$.</li>
 </ul>
             </div>
+            <figure class="viz" data-viz="rigid" data-params="kind=1" data-hide="kind,v,al,w0">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Fixed-axis rotation: all points share one $\omega$, but their speeds $v = \omega r$ grow with the distance from the axis.</p>
           </section>
 
           <section class="subsection" id="theory-4">
@@ -110,6 +121,11 @@ $$\omega(t) = \omega_0 + \alpha t, \qquad \theta(t) = \theta_0 + \omega_0 t + \t
 <p>And the handy "square" identity:</p>
 $$\omega^2 = \omega_0^2 + 2\alpha(\theta - \theta_0).$$
             </div>
+            <figure class="viz" data-viz="rigid" data-params="kind=2" data-hide="kind,v,w">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Rotation with constant angular acceleration: $\theta(t)$ and $\omega(t)$ follow the same formulas as $x(t)$ and $v(t)$.</p>
           </section>
 
           <aside class="callout callout-note" role="note">

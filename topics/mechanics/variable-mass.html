@@ -6,14 +6,15 @@
   <script>try{if(self===top&&localStorage.getItem('newt.mode')==='basic'){var d=document.documentElement;d.setAttribute('data-mode','basic');d.style.background='#0b0b0b';d.style.colorScheme='dark'}}catch(e){}</script>
   <title>Variable Mass: the Rocket Equation · Newt</title>
   <link rel="stylesheet" href="../../lib/katex.min.css">
-  <link rel="stylesheet" href="../../style.css?v=38">
+  <link rel="stylesheet" href="../../style.css?v=40">
   <script defer src="../../lib/katex.min.js"></script>
   <script defer src="../../lib/auto-render.min.js"></script>
-  <script defer src="../../lib/render-math.js?v=38"></script>
-  <script defer src="../../nav.js?v=38"></script>
-  <script defer src="../../assets/glossary.js?v=38"></script>
-  <script defer src="../../app.js?v=38"></script>
-  <script defer src="../../assets/viz.js?v=38"></script>
+  <script defer src="../../lib/render-math.js?v=40"></script>
+  <script defer src="../../nav.js?v=40"></script>
+  <script defer src="../../assets/glossary.js?v=40"></script>
+  <script defer src="../../app.js?v=40"></script>
+  <script defer src="../../assets/viz.js?v=40"></script>
+  <script defer src="../../assets/viz-bodies.js?v=36"></script>
 </head>
 <body class="layout-doc" data-root="../../" data-topic="variable-mass">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,6 +68,11 @@ $$\Delta v = u\,\ln\!\frac{m_0}{m}.$$
             <div>
 <p>A rocket isn't just one lump of matter — it continuously spits out hot gas. $F = ma$ for the rocket alone is wrong, because the system is losing mass. The right place to apply Newton's laws is to the <em>whole</em> (rocket + exhaust so far), or to apply momentum conservation directly <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a> <span class="srcref-detail">§12.3</span></span>.</p>
             </div>
+            <figure class="viz" data-viz="rocket" data-params="kind=3" data-hide="kind,mr,tb,n">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">As fuel burns away the rocket gets lighter and speeds up. Apply $\mathbf F = d\mathbf p/dt$ to the whole system, not just the rocket.</p>
           </section>
 
           <section class="subsection" id="theory-2">
@@ -87,6 +93,11 @@ $$m\,dv = -u\,dm \quad\Longrightarrow\quad dv = -u\,\frac{dm}{m}.$$
 $$\boxed{\Delta v = u\,\ln\!\frac{m_0}{m}.}$$
 <p>This is Konstantin Tsiolkovsky's equation (1903). The rocket gains velocity in proportion to the exhaust speed and the <em>log</em> of the mass ratio. Logarithm is harsh: to double $\Delta v$ you must square the mass ratio.</p>
             </div>
+            <figure class="viz" data-viz="rocket" data-params="kind=0" data-hide="kind,tb,n">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Tsiolkovsky's equation $\Delta v = v_e\ln(m_0/m_f)$: the speed gain grows only logarithmically with the mass ratio.</p>
           </section>
 
           <section class="subsection" id="theory-4">
@@ -96,6 +107,11 @@ $$\boxed{\Delta v = u\,\ln\!\frac{m_0}{m}.}$$
 $$\Delta v = u\,\ln\!\frac{m_0}{m} - g t_b.$$
 <p>The "gravity loss" term $gt_b$ punishes slow burns: faster thrust is more efficient when fighting gravity.</p>
             </div>
+            <figure class="viz" data-viz="rocket" data-params="kind=1" data-hide="kind,n">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Gravity takes away $g\,t_\text{burn}$ from the ideal $\Delta v$, so a slow burn wastes more.</p>
           </section>
 
           <section class="subsection" id="theory-5">
@@ -103,6 +119,11 @@ $$\Delta v = u\,\ln\!\frac{m_0}{m} - g t_b.$$
             <div>
 <p>Because Tsiolkovsky's equation is logarithmic, carrying unneeded empty tanks is costly. By dropping empty stages, each remaining stage starts with a smaller $m_0$ but also a much smaller $m$, so $\Delta v$ accumulates more efficiently. Single-stage-to-orbit is extremely hard; multi-stage rockets (Saturn V, Falcon 9) are the standard <span class="srcrefs"><a href="#references" class="badge srcref" title="Source 1">1</a> <span class="srcref-detail">§12.3</span></span>.</p>
             </div>
+            <figure class="viz" data-viz="rocket" data-params="kind=2" data-hide="kind,tb">
+              <div class="viz-stage"></div>
+              <figcaption class="viz-bar"></figcaption>
+            </figure>
+            <p class="viz-caption">Staging: each stage restarts with the same mass ratio after dropping its empty tanks, so the contributions add.</p>
           </section>
 
           <aside class="callout callout-note" role="note">
