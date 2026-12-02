@@ -185,11 +185,15 @@
         D.label(c, 'log–log axes: all planets lie on the line T² = a³', 60, 38);
         D.label(c, 'a³ (AU³) →', A.X(2.4), A.Y(-1.5) - 12, 'right');
       } else if (kind === 3) {
-        var e2 = p.e2, pp2 = 1, ext = e2 < 1 ? pp2 / (1 - e2) : 4, u2 = Math.min(w * 0.46, h * 0.46) / Math.min(ext, 4) * 0.9;
-        var ox2 = e2 < 1 ? w / 2 + 0.5 * (pp2 / (1 - e2) - pp2 / (1 + e2)) * u2 * 0.5 * 2 / 2 : w * 0.3, oy2 = h / 2;
-        if (e2 < 1) ox2 = w / 2 + (pp2 / (1 - e2 * e2)) * e2 * u2;
+        var e2 = p.e2, pp2 = 1, ext = e2 < 1 ? pp2 / (1 - e2) : 5, u2 = Math.min(w * 0.46, h * 0.46) / Math.min(ext, 5) * 0.9;
+        var ox2 = e2 < 1 ? w / 2 + (pp2 / (1 - e2 * e2)) * e2 * u2 : w * 0.7, oy2 = h / 2;
         conic(e2, pp2, u2, ox2, oy2, INK, 2);
         D.dot(c, ox2, oy2, 6, INK);
+        var thp;
+        if (e2 < 0.995) { var Ea = kepler(0.9 * t, e2); thp = 2 * Math.atan2(Math.sqrt(1 + e2) * Math.sin(Ea / 2), Math.sqrt(1 - e2) * Math.cos(Ea / 2)); }
+        else { var thm = e2 > 1.005 ? Math.acos(-1 / e2) * 0.85 : 2.7; thp = thm * Math.sin(0.5 * t); }
+        var rp = pp2 / (1 + e2 * Math.cos(thp));
+        D.dot(c, ox2 + rp * Math.cos(thp) * u2, oy2 - rp * Math.sin(thp) * u2, 5, MUTED);
         var kindName = e2 < 0.02 ? 'circle' : e2 < 0.995 ? 'ellipse' : e2 < 1.005 ? 'parabola' : 'hyperbola';
         D.label(c, 'e = ' + fx(e2) + ': ' + kindName, 16, 18, 'left', INK);
         D.label(c, e2 < 1 ? 'E < 0, bound' : e2 < 1.005 ? 'E = 0, just escapes' : 'E > 0, unbound', 16, 38);
@@ -230,7 +234,7 @@
         } else {
           var ox2 = w * 0.78, oy2 = h * 0.7, Mu = [ox2 + d * u * 0.5 * Math.cos(th), oy2 - d * u * 0.5 * Math.sin(th)];
           D.arrow(c, P2[0], P2[1], P1[0], P1[1], INK, 1.5);
-          D.ring(c, ox2, oy2, d * u * 0.5, FAINT, 1, [3, 4]); D.dot(c, ox2, oy2, 4, INK); D.arrow(c, ox2, oy2, Mu[0], Mu[1], INK, 1.5); D.dot(c, Mu[0], Mu[1], rad(mu), MUTED);
+          D.ring(c, ox2, oy2, d * u * 0.5, FAINT, 1, [3, 4]); D.dot(c, ox2, oy2, 4, INK); D.label(c, 'one body, mass μ', ox2, oy2 + d * u * 0.5 + 20, 'center', MUTED); D.arrow(c, ox2, oy2, Mu[0], Mu[1], INK, 1.5); D.dot(c, Mu[0], Mu[1], rad(mu), MUTED);
           D.label(c, 'relative vector r = r₁ − r₂ (arrow)', 16, 18, 'left', INK);
           D.label(c, 'equivalent: one body of mass μ = ' + fx(mu) + ' around a fixed centre', 16, 38);
         }
@@ -313,12 +317,14 @@
         return;
       }
       var xr = [0.3, 4.2], yr = [-1.6, 1.3], A = axes(w, h, xr, yr); frame(c, w, h, A, xr, yr);
+      var pend = [], lab = function () { pend.push(arguments); };
+      c.save(); c.beginPath(); c.rect(0, 52, w, h - 52); c.clip();
       var cf = function (r) { return L * L / (2 * r * r); }, gr = function (r) { return -1 / r; };
       if (kind === 3) {
         D.plot(c, clampF(cf, -1.7, 1.4), 0.3, 4.2, A.X, A.Y, MUTED, 1.5); D.plot(c, clampF(gr, -1.7, 1.4), 0.3, 4.2, A.X, A.Y, MUTED, 1.5);
         D.plot(c, clampF(Uef, -1.7, 1.4), 0.3, 4.2, A.X, A.Y, INK, 2.25);
-        D.label(c, 'U_eff = −1/r + L²/2r²  (L = ' + fx(L) + ')', 16, 18, 'left', INK);
-        D.label(c, 'grey: −1/r (attraction) and L²/2r² (centrifugal barrier)', 16, 38);
+        lab(c, 'U_eff = −1/r + L²/2r²  (L = ' + fx(L) + ')', 16, 18, 'left', INK);
+        lab(c, 'grey: −1/r (attraction) and L²/2r² (centrifugal barrier)', 16, 38);
       } else {
         D.plot(c, clampF(Uef, -1.7, 1.4), 0.3, 4.2, A.X, A.Y, INK, 2.25);
         D.line(c, A.X(0.3), A.Y(E), A.X(4.2), A.Y(E), MUTED, 1.5, [5, 4]);
@@ -327,16 +333,18 @@
           if (E < 0 && disc >= 0) {
             var r1 = (1 - Math.sqrt(disc)) / (-2 * E), r2 = (1 + Math.sqrt(disc)) / (-2 * E);
             D.dot(c, A.X(r1), A.Y(E), 5, INK); D.dot(c, A.X(r2 > 4.2 ? 4.2 : r2), A.Y(E), 5, INK);
-            D.label(c, 'r_min = ' + fx(r1) + '   r_max = ' + fx(r2), 16, 38);
-          } else if (E >= 0) D.label(c, 'E ≥ 0: unbound, one turning point', 16, 38);
+            lab(c, 'r_min = ' + fx(r1) + '   r_max = ' + fx(r2), 16, 38);
+          } else if (E >= 0) lab(c, 'E ≥ 0: unbound, one turning point', 16, 38);
           var rd = s.y[0]; if (rd > 0.3 && rd < 4.2) D.dot(c, A.X(rd), A.Y(Uef(rd)), 6, INK);
-          D.label(c, 'turning points: where E meets U_eff, so ṙ = 0', 16, 18, 'left', INK);
+          lab(c, 'turning points: where E meets U_eff, so ṙ = 0', 16, 18, 'left', INK);
         } else {
           D.dot(c, A.X(L * L), A.Y(Umin), 5, INK);
-          D.label(c, 'minimum at r = L² = ' + fx(L * L) + ': the circular orbit', 16, 18, 'left', INK);
-          D.label(c, 'E_min = −1/(2L²) = ' + fx(Umin) + ';  above it the orbit is an ellipse', 16, 38);
+          lab(c, 'minimum at r = L² = ' + fx(L * L) + ': the circular orbit', 16, 18, 'left', INK);
+          lab(c, 'E_min = −1/(2L²) = ' + fx(Umin) + ';  above it the orbit is an ellipse', 16, 38);
         }
       }
+      c.restore();
+      pend.forEach(function (a) { D.label.apply(D, a); });
     }
   });
 
@@ -358,7 +366,8 @@
       b: { label: 'b', min: 0.3, max: 4, value: 1.5, digits: 2 },
       d: { label: 'k/2E', min: 0.5, max: 3, value: 1.2, digits: 2 }
     },
-    draw: function (c, w, h, s, p) {
+    duration: 8,
+    draw: function (c, w, h, s, p, t) {
       var kind = Math.round(p.kind), b = p.b, d = p.d, u = Math.min(w, h) / 15, ox = w / 2, oy = h / 2;
       var theta = 2 * Math.atan2(d, b);
       D.grid(c, w, h, 32);
@@ -388,13 +397,16 @@
         c.strokeStyle = color; c.lineWidth = width; c.stroke(); return tr;
       };
       if (kind === 3) {
+        c.save(); c.beginPath(); c.rect(0, 52, w, h - 52); c.clip();
         for (var i = -4; i <= 4; i++) if (i) drawPath(i * 0.6, i < 0 ? MUTED : INK, 1.5);
+        c.restore();
         D.label(c, 'a beam of particles: small b is deflected most', 16, 18, 'left', INK);
         D.label(c, 'each path is one value of the impact parameter b', 16, 38);
         return;
       }
       D.line(c, 0, Y(b), w, Y(b), FAINT, 1, [3, 4]);
-      var tr = drawPath(b, INK, 2);
+      var tr = drawPath(b, INK, 2), np = tr.pts.length / 2, ip = Math.min(np - 1, Math.floor(np * Math.min(t / 6, 1)));
+      D.dot(c, X(tr.pts[2 * ip]), Y(tr.pts[2 * ip + 1]), 5, INK);
       if (kind === 0) {
         D.label(c, 'repulsive 1/r² force → a hyperbolic path', 16, 18, 'left', INK);
         D.label(c, 'b = ' + fx(b) + '   deflection θ = ' + Math.round(theta * 180 / PI) + '°', 16, 38);
